@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -40 320 340" role="img" aria-label="Maskot celengan babi CashFlow">
+  <title>Maskot CashFlow</title>
+  <defs>
+    <radialGradient id="pig" cx="0.36" cy="0.3" r="0.85">
+      <stop offset="0" stop-color="#FFD3E4"/>
+      <stop offset="0.55" stop-color="#FDB4CF"/>
+      <stop offset="1" stop-color="#F78FB3"/>
+    </radialGradient>
+    <linearGradient id="coin" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFF4C4"/>
+      <stop offset="1" stop-color="#FFD071"/>
+    </linearGradient>
+  </defs>
+  <style>
+    .part { transform-box: fill-box; transform-origin: 50% 50%; }
+    .bob { animation: bob 3.6s ease-in-out infinite; }
+    .shadow { animation: shadow 3.6s ease-in-out infinite; }
+    .body { transform-origin: 50% 100%; animation: breathe 3.6s ease-in-out infinite; }
+    .ear-l { transform-origin: 50% 100%; animation: ear-l 2.6s ease-in-out infinite; }
+    .ear-r { transform-origin: 50% 100%; animation: ear-r 2.6s ease-in-out -.4s infinite; }
+    .eye { animation: blink 4.6s ease-in-out infinite; }
+    .tail { transform-origin: 0% 60%; animation: tail 1.6s ease-in-out infinite; }
+    .bow { animation: sway 3s ease-in-out infinite; }
+    .coin { opacity: 0; animation: drop 3.6s cubic-bezier(.5, 0, .7, .4) infinite; }
+    .star { opacity: 0; }
+    .star-1 { animation: burst-l 3.6s ease-out infinite; }
+    .star-2 { animation: burst-t 3.6s ease-out infinite; }
+    .star-3 { animation: burst-r 3.6s ease-out infinite; }
+    @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+    @keyframes shadow { 0%, 100% { transform: scale(1); opacity: .14; } 50% { transform: scale(.84); opacity: .08; } }
+    @keyframes breathe { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.022, .984); } }
+    @keyframes ear-l { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-8deg); } }
+    @keyframes ear-r { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(8deg); } }
+    @keyframes blink { 0%, 91%, 100% { transform: scaleY(1); } 94.5% { transform: scaleY(.08); } }
+    @keyframes tail { 0%, 100% { transform: rotate(-10deg); } 50% { transform: rotate(14deg); } }
+    @keyframes sway { 0%, 100% { transform: rotate(-9deg); } 50% { transform: rotate(9deg); } }
+    @keyframes drop {
+      0% { transform: translateY(-92px) rotate(-24deg); opacity: 0; }
+      8% { opacity: 1; }
+      40% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      48%, 100% { transform: translateY(20px) scale(.6, .15); opacity: 0; }
+    }
+    @keyframes burst-l { 0%, 44% { transform: translate(8px, 14px) scale(0); opacity: 0; } 54% { transform: translate(0, 0) scale(1.25); opacity: 1; } 72%, 100% { transform: translate(-12px, -12px) scale(.3); opacity: 0; } }
+    @keyframes burst-t { 0%, 46% { transform: translate(0, 18px) scale(0); opacity: 0; } 56% { transform: translate(0, 0) scale(1.3); opacity: 1; } 74%, 100% { transform: translate(0, -16px) scale(.3); opacity: 0; } }
+    @keyframes burst-r { 0%, 48% { transform: translate(-8px, 14px) scale(0); opacity: 0; } 58% { transform: translate(0, 0) scale(1.25); opacity: 1; } 76%, 100% { transform: translate(12px, -12px) scale(.3); opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .part, .bob { animation: none !important; } }
+  </style>
+  <ellipse class="part shadow" cx="160" cy="278" rx="88" ry="11" fill="#59445C" opacity=".14"/>
+  <g class="bob">
+    <path class="part tail" d="M250 178c16-8 26 6 15 14-9 6-15-5-6-9" fill="none" stroke="#EE86AC" stroke-width="6" stroke-linecap="round"/>
+    <rect x="104" y="226" width="28" height="42" rx="13" fill="#EE86AC"/>
+    <rect x="188" y="226" width="28" height="42" rx="13" fill="#EE86AC"/>
+    <g class="part ear-l">
+      <path d="M96 124C80 96 86 74 104 70c14 6 24 22 28 38z" fill="#F78FB3"/>
+      <path d="M100 114c-8-16-6-28 4-33 8 5 14 14 17 25z" fill="#FFD6E7"/>
+    </g>
+    <g class="part ear-r">
+      <path d="M224 124c16-28 10-50-8-54-14 6-24 22-28 38z" fill="#F78FB3"/>
+      <path d="M220 114c8-16 6-28-4-33-8 5-14 14-17 25z" fill="#FFD6E7"/>
+    </g>
+    <g class="part body">
+      <ellipse cx="160" cy="176" rx="98" ry="82" fill="url(#pig)"/>
+      <ellipse cx="122" cy="132" rx="34" ry="15" fill="#fff" opacity=".35" transform="rotate(-24 122 132)"/>
+      <rect x="136" y="100" width="48" height="9" rx="4.5" fill="#C95C88"/>
+      <g class="part eye">
+        <circle cx="124" cy="167" r="9" fill="#59445C"/>
+        <circle cx="127" cy="164" r="3.2" fill="#fff"/>
+        <circle cx="121.5" cy="170.5" r="1.4" fill="#fff" opacity=".8"/>
+      </g>
+      <g class="part eye">
+        <circle cx="196" cy="167" r="9" fill="#59445C"/>
+        <circle cx="199" cy="164" r="3.2" fill="#fff"/>
+        <circle cx="193.5" cy="170.5" r="1.4" fill="#fff" opacity=".8"/>
+      </g>
+      <ellipse cx="100" cy="192" rx="14" ry="9" fill="#FF8FB8" opacity=".6"/>
+      <ellipse cx="220" cy="192" rx="14" ry="9" fill="#FF8FB8" opacity=".6"/>
+      <ellipse cx="160" cy="193" rx="27" ry="20" fill="#FFB7D1" stroke="#EE86AC" stroke-width="2.5"/>
+      <ellipse cx="151" cy="193" rx="4.2" ry="6.5" fill="#C95C88"/>
+      <ellipse cx="169" cy="193" rx="4.2" ry="6.5" fill="#C95C88"/>
+      <path d="M146 221q14 13 28 0" fill="none" stroke="#B84468" stroke-width="3.6" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(206 100) rotate(16)">
+      <g class="part bow">
+        <path d="M0 0c-5-9-15-12-19-9-2 6-2 12 0 18 4 3 14 0 19-9z" fill="#CDB4DB"/>
+        <path d="M0 0c5-9 15-12 19-9 2 6 2 12 0 18-4 3-14 0-19-9z" fill="#CDB4DB"/>
+        <circle r="5" fill="#B79BCB"/>
+      </g>
+    </g>
+    <rect x="126" y="238" width="28" height="34" rx="13" fill="#F78FB3"/>
+    <rect x="168" y="238" width="28" height="34" rx="13" fill="#F78FB3"/>
+    <g class="part coin">
+      <circle cx="160" cy="80" r="16" fill="url(#coin)" stroke="#F0B95B" stroke-width="2.5"/>
+      <path d="M160 87c-5-3.6-8-6.4-8-9.6a4.3 4.3 0 0 1 8-2.2 4.3 4.3 0 0 1 8 2.2c0 3.2-3 6-8 9.6z" fill="#F0B95B"/>
+    </g>
+    <path class="part star star-1" d="M118 74c1 4.8 3.2 7 8 8-4.8 1-7 3.2-8 8-1-4.8-3.2-7-8-8 4.800-1 7-3.200 8-8z" fill="#FFD071"/>
+    <path class="part star star-2" d="M160 48c1 4.8 3.2 7 8 8-4.8 1-7 3.2-8 8-1-4.8-3.2-7-8-8 4.800-1 7-3.200 8-8z" fill="#F78FB3"/>
+    <path class="part star star-3" d="M204 70c1 4.8 3.2 7 8 8-4.8 1-7 3.2-8 8-1-4.8-3.2-7-8-8 4.800-1 7-3.200 8-8z" fill="#CDB4DB"/>
+  </g>
+</svg>

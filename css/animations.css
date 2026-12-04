@@ -1,0 +1,489 @@
+/* ==========================================================================
+   CashFlow — animations.css
+   Bagian A: animasi LOOPING dekoratif (jalan terus, hanya saat <html> punya
+             class .motion-on; dimatikan lewat pengaturan "Animasi dekoratif").
+   Bagian B: animasi SEKALI JALAN (masuk halaman, modal, toast, grafik, sukses).
+   Bagian C: keyframes.
+   Bagian D: prefers-reduced-motion.
+   Semua gerakan memakai transform dan opacity supaya ringan.
+   ========================================================================== */
+
+/* ==========================================================================
+   A. ANIMASI LOOPING DEKORATIF
+   ========================================================================== */
+
+/* --- A1. Background: gradient, blob, dan ornamen melayang ---------------- */
+.motion-on .bg-decor__gradient { animation: gradient-drift 24s ease-in-out infinite alternate; will-change: transform; }
+.motion-on .bg-decor__blob { will-change: transform; }
+.motion-on .bg-decor__blob--1 { animation: blob-a 22s ease-in-out infinite; }
+.motion-on .bg-decor__blob--2 { animation: blob-b 27s ease-in-out -6s infinite; }
+.motion-on .bg-decor__blob--3 { animation: blob-c 31s ease-in-out -12s infinite; }
+.motion-on .bg-decor__blob--4 { animation: blob-a 25s ease-in-out -9s infinite reverse; }
+
+/* Setiap ornamen membawa --dur dan --delay sendiri (diisi animations.js)
+   supaya kecepatan dan waktu mulainya berbeda dan terlihat natural. */
+.motion-on .bg-item--flower { animation: float-drift var(--dur, 16s) ease-in-out var(--delay, 0s) infinite; }
+.motion-on .bg-item--flower > svg { animation: spin var(--spin, 26s) linear infinite; }
+.motion-on .bg-item--heart { animation: float-y var(--dur, 7s) ease-in-out var(--delay, 0s) infinite; }
+.motion-on .bg-item--heart > svg { animation: heart-beat 2.8s ease-in-out var(--delay, 0s) infinite; }
+.motion-on .bg-item--sparkle > svg { animation: twinkle var(--dur, 3s) ease-in-out var(--delay, 0s) infinite; }
+.motion-on .bg-item--star { animation: float-y var(--dur, 9s) ease-in-out var(--delay, 0s) infinite; }
+.motion-on .bg-item--star > svg { animation: twinkle-spin 5s ease-in-out var(--delay, 0s) infinite; }
+.motion-on .bg-item--bubble { animation: bubble-rise var(--dur, 18s) linear var(--delay, 0s) infinite; }
+.motion-on .bg-item--particle { animation: float-drift var(--dur, 12s) ease-in-out var(--delay, 0s) infinite; }
+.motion-on .bg-item--particle > span { animation: glow-pulse 3.6s ease-in-out var(--delay, 0s) infinite; }
+.motion-on .bg-item--butterfly { animation: butterfly-path var(--dur, 30s) ease-in-out var(--delay, 0s) infinite; }
+.motion-on .bg-item--cloud { animation: cloud-drift var(--dur, 80s) linear var(--delay, 0s) infinite; }
+.motion-on .bg-item--bow { animation: sway var(--dur, 5s) ease-in-out var(--delay, 0s) infinite; }
+
+/* Sayap kiri dan kanan adalah dua lapisan; keduanya mengepak terhadap garis tengah badan. */
+.butterfly__wing { transform-origin: 50% 50%; }
+.motion-on .butterfly__wing { animation: wing-flap .38s ease-in-out infinite alternate; }
+
+/* Posisi awal gelembung dan awan ada di luar layar; animasi yang membawanya masuk */
+.bg-item--bubble { bottom: -70px; }
+.bg-item--cloud { left: -180px; }
+
+/* --- A2. Maskot celengan babi ------------------------------------------- */
+/* Titik putar tiap lapisan, dalam persen terhadap kanvas maskot 320 x 300. */
+.mascot__shadow { transform-origin: 50% 92.7%; }
+.mascot__body { transform-origin: 50% 86%; }
+.mascot__ear--l { transform-origin: 35.6% 39.3%; }
+.mascot__ear--r { transform-origin: 64.4% 39.3%; }
+.mascot__eye--l { transform-origin: 38.75% 55.67%; }
+.mascot__eye--r { transform-origin: 61.25% 55.67%; }
+.mascot__tail { transform-origin: 78.1% 60%; }
+.mascot__bow { transform-origin: 64.4% 33.3%; }
+.mascot__coin { transform-origin: 50% 26.7%; }
+.mascot__star--1 { transform-origin: 36.9% 27.3%; }
+.mascot__star--2 { transform-origin: 50% 18.7%; }
+.mascot__star--3 { transform-origin: 63.75% 26%; }
+.mascot__tear { transform-origin: 70.6% 54%; }
+
+.motion-on .mascot__bob { animation: mascot-bob 3.6s ease-in-out infinite; }
+.motion-on .mascot__shadow { animation: mascot-shadow 3.6s ease-in-out infinite; }
+.motion-on .mascot__body { animation: mascot-breathe 3.6s ease-in-out infinite; }
+.motion-on .mascot__ear--l { animation: ear-wiggle-l 2.6s ease-in-out infinite; }
+.motion-on .mascot__ear--r { animation: ear-wiggle-r 2.6s ease-in-out -.4s infinite; }
+.motion-on .mascot__eye { animation: blink 4.6s ease-in-out infinite; }
+.motion-on .mascot__tail { animation: tail-wag 1.6s ease-in-out infinite; }
+.motion-on .mascot__bow { animation: sway 3s ease-in-out infinite; }
+.motion-on .mascot__coin { animation: coin-drop 3.6s cubic-bezier(.5, 0, .7, .4) infinite; }
+.motion-on .mascot__star--1 { animation: star-burst-l 3.6s ease-out infinite; }
+.motion-on .mascot__star--2 { animation: star-burst-t 3.6s ease-out infinite; }
+.motion-on .mascot__star--3 { animation: star-burst-r 3.6s ease-out infinite; }
+/* Saldo negatif: maskot bergerak lebih pelan dan meneteskan air mata kecil */
+.motion-on .mascot[data-mood="sad"] .mascot__bob { animation-duration: 5.4s; }
+.motion-on .mascot[data-mood="sad"] .mascot__tear { animation: tear-drop 2.4s ease-in infinite; }
+/* Lompatan gembira sesaat (ditambahkan JS saat transaksi tersimpan) */
+.mascot.is-cheering { animation: mascot-cheer .9s var(--ease-bounce); }
+
+/* --- A3. Koin melayang ---------------------------------------------------- */
+.motion-on .coin { animation: float-y var(--dur, 3.4s) ease-in-out var(--delay, 0s) infinite; }
+.motion-on .coin__face { animation: coin-spin var(--spin, 4.6s) linear infinite; }
+.coin::after {
+  content: "";
+  position: absolute; right: -5px; top: -5px;
+  width: 14px; height: 14px;
+  background: var(--white);
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  opacity: .9;
+}
+.motion-on .coin::after { animation: twinkle 1.9s ease-in-out var(--delay, 0s) infinite; }
+.hero__coin--1 { --dur: 3.4s; --spin: 4.6s; }
+.hero__coin--2 { --dur: 4.2s; --delay: -1.2s; --spin: 5.6s; }
+.hero__coin--3 { --dur: 3.8s; --delay: -2.1s; --spin: 3.9s; }
+.splash__coin--1 { --dur: 2.6s; --spin: 1.8s; }
+.splash__coin--2 { --dur: 3s; --delay: -.8s; --spin: 2.2s; }
+
+/* --- A4. Ornamen di hero, kartu, dan halaman ----------------------------- */
+.motion-on .hero__heart { animation: heart-beat 1.9s ease-in-out infinite; }
+.motion-on .hero__deco--cloud { animation: float-x 9s ease-in-out infinite; }
+.motion-on .hero__deco--flower1 { animation: spin 18s linear infinite; }
+.motion-on .hero__deco--flower2 { animation: spin 24s linear infinite reverse; }
+.motion-on .hero__deco--heart1 { animation: float-y 4.2s ease-in-out infinite; }
+.motion-on .hero__deco--heart2 { animation: float-y 5s ease-in-out -1.6s infinite; }
+.motion-on .hero__deco--sparkle1 { animation: twinkle 2.4s ease-in-out infinite; }
+.motion-on .hero__deco--sparkle2 { animation: twinkle 3s ease-in-out -.9s infinite; }
+.motion-on .hero__deco--sparkle3 { animation: twinkle 2.7s ease-in-out -1.7s infinite; }
+.motion-on .ribbon-wave svg { animation: ribbon-flow 10s linear infinite; }
+
+.motion-on .brand__logo svg { animation: logo-wiggle 4.4s ease-in-out infinite; }
+.motion-on .nav__link[aria-current="page"] .nav__icon { animation: float-y-sm 2.8s ease-in-out infinite; }
+.motion-on .sidebar__balance-deco { animation: heart-beat 2.6s ease-in-out infinite; }
+
+.motion-on .summary-card::before { animation: card-gradient 9s ease-in-out infinite alternate; }
+.motion-on .summary-card__shine { animation: shine-sweep 5.6s ease-in-out infinite; }
+.motion-on .summary-card--income .summary-card__shine { animation-delay: -1.8s; }
+.motion-on .summary-card--expense .summary-card__shine { animation-delay: -3.6s; }
+.motion-on .summary-card__icon { animation: float-y-sm 3.2s ease-in-out infinite; }
+.motion-on .summary-card--income .summary-card__icon { animation-delay: -1s; }
+.motion-on .summary-card--expense .summary-card__icon { animation-delay: -2s; }
+.motion-on .summary-card__deco { animation: spin 30s linear infinite; }
+.motion-on .summary-card--expense .summary-card__deco { animation: heart-beat 2.8s ease-in-out infinite; }
+
+.motion-on .quote-card__deco--1 { animation: spin 22s linear infinite; }
+.motion-on .quote-card__deco--2 { animation: twinkle 2.6s ease-in-out infinite; }
+.motion-on .quote-card__deco--3 { animation: sway 4.4s ease-in-out infinite; }
+.motion-on .quote-card__deco--4 { animation: float-y 4.6s ease-in-out infinite; }
+.motion-on .quote-card__deco--5 { animation: float-x 8s ease-in-out infinite; }
+.motion-on .quote-card__deco--6 { animation: float-y 5.4s ease-in-out -2s infinite; }
+
+.motion-on .page-head__flower { animation: spin 20s linear infinite; }
+.motion-on .page-head__sparkle { animation: twinkle 2.4s ease-in-out infinite; }
+.motion-on .page-head__heart { animation: heart-beat 2.2s ease-in-out infinite; }
+
+.motion-on .stat-card__icon { animation: float-y-sm 3.4s ease-in-out infinite; }
+.motion-on .stat-card:nth-child(2n) .stat-card__icon { animation-delay: -1.1s; }
+.motion-on .stat-card:nth-child(3n) .stat-card__icon { animation-delay: -2.2s; }
+
+.motion-on .progress__fill::after {
+  content: "";
+  position: absolute; top: 0; bottom: 0; left: 0;
+  width: 40%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .7), transparent);
+  animation: progress-shine 2.6s ease-in-out infinite;
+}
+
+/* Profil di halaman Tentang */
+.motion-on .profile-card__avatar { animation: float-y-sm 4s ease-in-out infinite; }
+.avatar__eye--l { transform-origin: 41% 57%; }
+.avatar__eye--r { transform-origin: 59% 57%; }
+.avatar__bow { transform-origin: 70% 30%; }
+.motion-on .avatar__eye { animation: blink 5.2s ease-in-out infinite; }
+.motion-on .avatar__bow { animation: sway 3.2s ease-in-out infinite; }
+.motion-on .profile-card__deco--heart1 { animation: float-y 4s ease-in-out infinite; }
+.motion-on .profile-card__deco--heart2 { animation: float-y 5.2s ease-in-out -1.4s infinite; }
+.motion-on .profile-card__deco--heart3 { animation: float-y 4.6s ease-in-out -2.6s infinite; }
+.motion-on .profile-card__deco--flower1 { animation: spin 16s linear infinite; }
+.motion-on .profile-card__deco--flower2 { animation: spin 22s linear infinite reverse; }
+.motion-on .profile-card__deco--sparkle1 { animation: twinkle 2.2s ease-in-out infinite; }
+.motion-on .profile-card__deco--sparkle2 { animation: twinkle 2.9s ease-in-out -1s infinite; }
+.motion-on .profile-card__deco--sparkle3 { animation: twinkle 2.5s ease-in-out -1.8s infinite; }
+.motion-on .profile-card__deco--bow1 { animation: sway 3.8s ease-in-out infinite; }
+.motion-on .profile-card__deco--bow2 { animation: sway 4.6s ease-in-out -1.5s infinite; }
+
+/* Diagram alur: garis putus-putus berjalan dan titik data yang terus bergerak */
+.motion-on .flow__line { animation: flow-dash .9s linear infinite; }
+.motion-on .flow__runner { animation: flow-run 2.4s linear infinite; }
+.motion-on .flow__runner--2 { animation-delay: -1.2s; }
+.motion-on .flow__icon { animation: float-y-sm 3s ease-in-out infinite; }
+.motion-on .flow__node--process .flow__icon { animation-delay: -.7s; }
+.motion-on .flow__node--storage .flow__icon { animation-delay: -1.4s; }
+.motion-on .flow__node--output .flow__icon { animation-delay: -2.1s; }
+
+/* Empty state: dompet kosong yang bergoyang dan bintang berkedip */
+.empty-wallet__body { transform-origin: 50% 84.4%; }
+.empty-wallet__shadow { transform-origin: 50% 91.1%; }
+.empty-wallet__star--1 { transform-origin: 16.4% 26.7%; }
+.empty-wallet__star--2 { transform-origin: 84.5% 21.1%; }
+.empty-wallet__star--3 { transform-origin: 89.1% 62.2%; }
+.empty-wallet__star--4 { transform-origin: 10% 65.6%; }
+.motion-on .empty-wallet__body { animation: wallet-sway 3.6s ease-in-out infinite; }
+.motion-on .empty-wallet__shadow { animation: mascot-shadow 3.6s ease-in-out infinite; }
+.motion-on .empty-wallet__star--1 { animation: twinkle 2.2s ease-in-out infinite; }
+.motion-on .empty-wallet__star--2 { animation: twinkle 2.8s ease-in-out -.8s infinite; }
+.motion-on .empty-wallet__star--3 { animation: twinkle 2.5s ease-in-out -1.5s infinite; }
+.motion-on .empty-wallet__star--4 { animation: twinkle 3.1s ease-in-out -2.1s infinite; }
+
+/* Tombol utama: denyut lembut yang berulang */
+.btn--pulse::after {
+  content: "";
+  position: absolute; inset: 0; z-index: -2;
+  border-radius: inherit;
+  border: 2px solid var(--pulse, #F78FB3);
+  opacity: 0;
+  pointer-events: none;
+}
+.btn--income { --pulse: #7FD0A8; }
+.btn--expense { --pulse: #F9A8C4; }
+.motion-on .btn--pulse::after { animation: pulse-ring 2.6s ease-out infinite; }
+.motion-on .btn--pulse-delay::after { animation-delay: -1.3s; }
+.motion-on .bottom-nav__fab::after { animation: pulse-ring 2.6s ease-out infinite; }
+
+/* Splash */
+.motion-on .splash__sparkle--1 { animation: twinkle 1.6s ease-in-out infinite; }
+.motion-on .splash__sparkle--2 { animation: twinkle 1.9s ease-in-out -.5s infinite; }
+.motion-on .splash__sparkle--3 { animation: twinkle 1.7s ease-in-out -1s infinite; }
+.motion-on .splash__sparkle--4 { animation: heart-beat 1.6s ease-in-out infinite; }
+.motion-on .splash__sparkle--5 { animation: spin 9s linear infinite; }
+.splash__loader span { animation: loader-bounce .9s ease-in-out infinite; }
+.splash__loader span:nth-child(2) { animation-delay: .15s; }
+.splash__loader span:nth-child(3) { animation-delay: .3s; }
+
+/* Hemat baterai: jeda semua animasi saat tab tidak sedang dilihat */
+.is-tab-hidden *, .is-tab-hidden *::before, .is-tab-hidden *::after { animation-play-state: paused !important; }
+
+/* ==========================================================================
+   B. ANIMASI SEKALI JALAN
+   ========================================================================== */
+
+/* Splash keluar. Jika JavaScript gagal, splash tetap menghilang sendiri. */
+.splash { animation: splash-out .6s ease 6s forwards; }
+.splash--hide { animation: splash-out .55s ease forwards; }
+.splash__content { animation: pop-in .7s var(--ease-bounce) backwards; }
+
+/* Perpindahan halaman: fade + slide, lalu isi halaman muncul bertahap.
+   Animasi otomatis terulang setiap kali halaman ditampilkan (hidden -> tampil). */
+.page { animation: page-in .5s var(--ease-out) backwards; }
+.page > *,
+.summary-grid > *, .dash-grid > *, .stat-grid > *, .report-grid > *,
+.about-stack > *, .quick-actions > *, .tech-grid > *, .steps-grid > * {
+  animation: rise-in .65s var(--ease-out) backwards;
+  animation-delay: calc(var(--i, 0) * 70ms);
+}
+
+/* Daftar transaksi: masuk bertahap, keluar saat dihapus, berkilau saat diedit */
+.tx-item { animation: row-in .45s var(--ease-out) backwards; animation-delay: calc(var(--i, 0) * 45ms); }
+.tx-item.is-removing { animation: row-out .32s ease-in forwards; pointer-events: none; }
+.tx-item.is-flash::after {
+  content: "";
+  position: absolute; inset: -3px;
+  border-radius: inherit;
+  border: 3px solid var(--pink);
+  pointer-events: none;
+  animation: flash-ring 1.5s ease-out forwards;
+}
+
+.notice, .empty-state { animation: rise-in .55s var(--ease-out) backwards; }
+.cat-chip { animation: pop-in .4s var(--ease-bounce) backwards; animation-delay: calc(var(--i, 0) * 30ms); }
+.field__error { animation: shake .4s ease; }
+
+/* Grafik */
+.chart__bar { transform-box: fill-box; transform-origin: 50% 100%; animation: bar-grow .9s var(--ease-out) backwards; animation-delay: calc(var(--i, 0) * 70ms + 120ms); }
+.chart__reveal { animation: donut-reveal 1.25s var(--ease-out) .15s backwards; }
+.chart__line { stroke-dasharray: 1; animation: line-draw 1.5s var(--ease-out) .15s backwards; }
+.chart__area { animation: fade-in .9s ease .6s backwards; }
+.chart__dot { transform-box: fill-box; transform-origin: 50% 50%; animation: dot-pop .4s var(--ease-bounce) backwards; animation-delay: calc(var(--i, 0) * 30ms + .7s); }
+.chart__center { animation: fade-in .6s ease .7s backwards; }
+.legend--list li { animation: rise-in .5s var(--ease-out) backwards; animation-delay: calc(var(--i, 0) * 60ms + .2s); }
+.chart--static * { animation: none !important; }
+
+/* Tooltip, toast, modal */
+.tooltip.is-visible { animation: tooltip-pop .26s var(--ease-bounce) backwards; }
+.toast { animation: toast-in .5s var(--ease-bounce) backwards; }
+.toast.is-leaving { animation: toast-out .3s ease-in forwards; }
+.toast__bar { animation: toast-bar var(--toast-duration, 3400ms) linear forwards; }
+.modal-backdrop { animation: fade-in .25s ease backwards; }
+.modal { animation: modal-in .45s var(--ease-bounce) backwards; }
+.modal-backdrop.is-closing { animation: fade-out .22s ease forwards; }
+.modal-backdrop.is-closing .modal { animation: modal-out .22s ease-in forwards; }
+
+/* Klik tombol */
+.btn__ink { position: absolute; inset: 0; z-index: -1; border-radius: inherit; overflow: hidden; pointer-events: none; }
+.ripple { animation: ripple .65s ease-out forwards; }
+
+/* Transaksi berhasil disimpan: tanda centang, bintang, hati, confetti */
+.success-pop { animation: success-life 1.8s ease forwards; }
+.success-pop__check path { stroke-dasharray: 1; animation: line-draw .5s ease-out .3s backwards; }
+.success-pop__bit { animation: burst 1s var(--ease-out) .25s backwards; opacity: 0; }
+.confetti { animation: confetti-fall var(--dur, 1.7s) cubic-bezier(.2, .6, .4, 1) var(--delay, 0s) forwards; }
+
+/* ==========================================================================
+   C. KEYFRAMES
+   ========================================================================== */
+@keyframes gradient-drift { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(25%, 0, 0); } }
+@keyframes blob-a {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  33% { transform: translate3d(8vw, 6vh, 0) scale(1.12); }
+  66% { transform: translate3d(-4vw, 10vh, 0) scale(.92); }
+}
+@keyframes blob-b {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  40% { transform: translate3d(-10vw, 8vh, 0) scale(1.15); }
+  70% { transform: translate3d(-3vw, -6vh, 0) scale(.9); }
+}
+@keyframes blob-c {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  30% { transform: translate3d(9vw, -8vh, 0) scale(1.1); }
+  65% { transform: translate3d(-8vw, -4vh, 0) scale(1.18); }
+}
+
+@keyframes float-y { 0%, 100% { transform: translate3d(0, 0, 0); } 50% { transform: translate3d(0, -16px, 0); } }
+@keyframes float-y-sm { 0%, 100% { transform: translate3d(0, 0, 0); } 50% { transform: translate3d(0, -5px, 0); } }
+@keyframes float-x { 0%, 100% { transform: translate3d(0, 0, 0); } 50% { transform: translate3d(22px, -4px, 0); } }
+@keyframes float-drift {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  25% { transform: translate3d(14px, -18px, 0); }
+  50% { transform: translate3d(-8px, -30px, 0); }
+  75% { transform: translate3d(-16px, -10px, 0); }
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes twinkle {
+  0%, 100% { transform: scale(.45) rotate(0deg); opacity: .25; }
+  50% { transform: scale(1.15) rotate(18deg); opacity: 1; }
+}
+@keyframes twinkle-spin {
+  0%, 100% { transform: scale(.7) rotate(0deg); opacity: .5; }
+  50% { transform: scale(1.1) rotate(36deg); opacity: 1; }
+}
+@keyframes heart-beat {
+  0%, 56%, 100% { transform: scale(1); }
+  14% { transform: scale(1.22); }
+  28% { transform: scale(1); }
+  42% { transform: scale(1.14); }
+}
+@keyframes glow-pulse { 0%, 100% { transform: scale(.7); opacity: .45; } 50% { transform: scale(1.3); opacity: 1; } }
+@keyframes sway { 0%, 100% { transform: rotate(-9deg); } 50% { transform: rotate(9deg); } }
+@keyframes bubble-rise {
+  0% { transform: translate3d(0, 0, 0) scale(.8); opacity: 0; }
+  8% { opacity: .9; }
+  50% { transform: translate3d(26px, -60vh, 0) scale(1); opacity: .8; }
+  92% { opacity: .5; }
+  100% { transform: translate3d(-14px, -120vh, 0) scale(1.1); opacity: 0; }
+}
+@keyframes butterfly-path {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(8deg); }
+  20% { transform: translate3d(9vw, -7vh, 0) rotate(-8deg); }
+  40% { transform: translate3d(18vw, 3vh, 0) rotate(14deg); }
+  60% { transform: translate3d(10vw, 12vh, 0) rotate(-12deg); }
+  80% { transform: translate3d(-3vw, 6vh, 0) rotate(6deg); }
+}
+@keyframes wing-flap { from { transform: scaleX(1); } to { transform: scaleX(.28); } }
+@keyframes cloud-drift { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(calc(100vw + 360px), 0, 0); } }
+@keyframes ribbon-flow { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }
+@keyframes logo-wiggle {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  10% { transform: rotate(-8deg) scale(1.06); }
+  20% { transform: rotate(7deg) scale(1.06); }
+  30% { transform: rotate(0deg) scale(1); }
+}
+
+/* Maskot */
+@keyframes mascot-bob { 0%, 100% { transform: translate3d(0, 0, 0); } 50% { transform: translate3d(0, -3.4%, 0); } }
+@keyframes mascot-shadow { 0%, 100% { transform: scale(1); opacity: .14; } 50% { transform: scale(.84); opacity: .08; } }
+@keyframes mascot-breathe { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.022, .984); } }
+@keyframes ear-wiggle-l { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-8deg); } }
+@keyframes ear-wiggle-r { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(8deg); } }
+@keyframes blink { 0%, 91%, 100% { transform: scaleY(1); } 94.500% { transform: scaleY(.08); } }
+@keyframes tail-wag { 0%, 100% { transform: rotate(-10deg); } 50% { transform: rotate(14deg); } }
+@keyframes coin-drop {
+  0% { transform: translate3d(0, -30.6%, 0) rotate(-24deg) scale(1); opacity: 0; }
+  8% { opacity: 1; }
+  40% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); opacity: 1; }
+  48% { transform: translate3d(0, 6.7%, 0) scale(.6, .15); opacity: 0; }
+  100% { transform: translate3d(0, 6.7%, 0) scale(.6, .15); opacity: 0; }
+}
+@keyframes star-burst-l {
+  0%, 44% { transform: translate3d(2.5%, 4.7%, 0) scale(0); opacity: 0; }
+  54% { transform: translate3d(0, 0, 0) scale(1.25); opacity: 1; }
+  72%, 100% { transform: translate3d(-3.75%, -4%, 0) scale(.3); opacity: 0; }
+}
+@keyframes star-burst-t {
+  0%, 46% { transform: translate3d(0, 6%, 0) scale(0); opacity: 0; }
+  56% { transform: translate3d(0, 0, 0) scale(1.3); opacity: 1; }
+  74%, 100% { transform: translate3d(0, -5.3%, 0) scale(.3); opacity: 0; }
+}
+@keyframes star-burst-r {
+  0%, 48% { transform: translate3d(-2.5%, 4.7%, 0) scale(0); opacity: 0; }
+  58% { transform: translate3d(0, 0, 0) scale(1.25); opacity: 1; }
+  76%, 100% { transform: translate3d(3.75%, -4%, 0) scale(.3); opacity: 0; }
+}
+@keyframes tear-drop {
+  0% { transform: translate3d(0, -1.3%, 0) scale(.6); opacity: 0; }
+  25% { transform: translate3d(0, 0, 0) scale(1); opacity: 1; }
+  100% { transform: translate3d(0, 7.3%, 0) scale(.9); opacity: 0; }
+}
+@keyframes mascot-cheer {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  30% { transform: translate3d(0, -22px, 0) rotate(-5deg); }
+  60% { transform: translate3d(0, 0, 0) rotate(4deg); }
+  80% { transform: translate3d(0, -8px, 0) rotate(0deg); }
+}
+@keyframes coin-spin { from { transform: rotateY(0deg); } to { transform: rotateY(360deg); } }
+@keyframes wallet-sway {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-4deg); }
+  50% { transform: translate3d(0, -4.4%, 0) rotate(4deg); }
+}
+
+/* Kartu, tombol, diagram */
+@keyframes card-gradient { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }
+@keyframes shine-sweep {
+  0%, 55% { transform: translateX(-140%) skewX(-18deg); }
+  100% { transform: translateX(440%) skewX(-18deg); }
+}
+@keyframes progress-shine { 0% { transform: translateX(-120%); } 100% { transform: translateX(320%); } }
+@keyframes pulse-ring {
+  0% { transform: scale(1); opacity: .5; }
+  70%, 100% { transform: scale(1.045, 1.3); opacity: 0; }
+}
+@keyframes flow-dash { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(16px, 0, 0); } }
+@keyframes flow-run {
+  0% { transform: translate3d(0, 0, 0); opacity: 0; }
+  12%, 88% { opacity: 1; }
+  100% { transform: translate3d(100%, 0, 0); opacity: 0; }
+}
+@keyframes flow-dash-y { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, 16px, 0); } }
+@keyframes flow-run-y {
+  0% { transform: translate3d(0, 0, 0); opacity: 0; }
+  12%, 88% { opacity: 1; }
+  100% { transform: translate3d(0, 100%, 0); opacity: 0; }
+}
+@keyframes loader-bounce { 0%, 100% { transform: translate3d(0, 0, 0) scale(1); } 40% { transform: translate3d(0, -12px, 0) scale(1.1); } }
+
+/* Sekali jalan */
+@keyframes splash-out { to { opacity: 0; transform: scale(1.05); visibility: hidden; } }
+@keyframes pop-in { from { opacity: 0; transform: scale(.82); } to { opacity: 1; transform: scale(1); } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fade-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes page-in { from { opacity: 0; transform: translate3d(26px, 0, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
+@keyframes rise-in { from { opacity: 0; transform: translate3d(0, 22px, 0) scale(.98); } to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); } }
+@keyframes row-in { from { opacity: 0; transform: translate3d(-18px, 8px, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
+@keyframes row-out { to { opacity: 0; transform: translate3d(48px, 0, 0) scale(.94); } }
+@keyframes flash-ring { 0% { opacity: 1; transform: scale(1.02); } 100% { opacity: 0; transform: scale(1); } }
+@keyframes shake {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  25% { transform: translate3d(-5px, 0, 0); }
+  50% { transform: translate3d(4px, 0, 0); }
+  75% { transform: translate3d(-2px, 0, 0); }
+}
+@keyframes bar-grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes donut-reveal { from { stroke-dashoffset: var(--c, 600); } to { stroke-dashoffset: 0; } }
+@keyframes line-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes dot-pop { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes tooltip-pop { from { opacity: 0; transform: translate3d(0, 6px, 0) scale(.86); } to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); } }
+@keyframes toast-in { from { opacity: 0; transform: translate3d(40px, -8px, 0) scale(.9); } to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); } }
+@keyframes toast-out { to { opacity: 0; transform: translate3d(40px, 0, 0) scale(.94); } }
+@keyframes toast-bar { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+@keyframes modal-in { from { opacity: 0; transform: translate3d(0, 26px, 0) scale(.9); } to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); } }
+@keyframes modal-out { to { opacity: 0; transform: translate3d(0, 16px, 0) scale(.95); } }
+@keyframes sheet-in { from { opacity: 0; transform: translate3d(0, 100%, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
+@keyframes sheet-out { to { opacity: 0; transform: translate3d(0, 100%, 0); } }
+@keyframes ripple { from { transform: scale(0); opacity: .7; } to { transform: scale(1); opacity: 0; } }
+@keyframes success-life {
+  0% { opacity: 0; transform: scale(.3); }
+  16% { opacity: 1; transform: scale(1.12); }
+  24% { transform: scale(1); }
+  78% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.18); }
+}
+@keyframes burst {
+  0% { opacity: 0; transform: translate3d(0, 0, 0) scale(0) rotate(0deg); }
+  25% { opacity: 1; }
+  70% { opacity: 1; transform: translate3d(var(--tx, 0), var(--ty, -60px), 0) scale(1.1) rotate(var(--rot, 40deg)); }
+  100% { opacity: 0; transform: translate3d(calc(var(--tx, 0) * 1.2), calc(var(--ty, -60px) * 1.2), 0) scale(.5) rotate(var(--rot, 40deg)); }
+}
+@keyframes confetti-fall {
+  0% { opacity: 1; transform: translate3d(var(--x0, 0), var(--y0, 0), 0) rotate(0deg) scale(.6); }
+  35% { opacity: 1; transform: translate3d(var(--xm, 0), var(--ym, -120px), 0) rotate(calc(var(--rot, 360deg) * .4)) scale(1); }
+  100% { opacity: 0; transform: translate3d(var(--x1, 0), var(--y1, 300px), 0) rotate(var(--rot, 360deg)) scale(.9); }
+}
+
+/* ==========================================================================
+   D. PREFERS-REDUCED-MOTION
+   Jika perangkat meminta gerakan dikurangi, semua animasi dibuat instan.
+   Pengguna tetap bisa menyalakan animasi dekoratif secara sadar lewat
+   pengaturan (JavaScript memberi data-motion-override="on").
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion-override="on"]) *:not(.splash),
+  html:not([data-motion-override="on"]) *::before,
+  html:not([data-motion-override="on"]) *::after {
+    animation-duration: .01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+  html:not([data-motion-override="on"]) .splash { animation-delay: 3s; }
+}

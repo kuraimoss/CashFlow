@@ -1,0 +1,3 @@
+# Samakan akhir baris di semua perangkat
+* text=auto eol=lf
+*.png binary

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="CashFlow">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFE3EE"/>
+      <stop offset="1" stop-color="#E9D5FF"/>
+    </linearGradient>
+    <radialGradient id="pig" cx="0.36" cy="0.3" r="0.85">
+      <stop offset="0" stop-color="#FFD3E4"/>
+      <stop offset="0.55" stop-color="#FDB4CF"/>
+      <stop offset="1" stop-color="#F78FB3"/>
+    </radialGradient>
+  </defs>
+  <rect width="64" height="64" rx="18" fill="url(#bg)"/>
+  <path d="M16 23c-4-8-1-13 4-14 4 1 7 5 8 10z" fill="#F78FB3"/>
+  <path d="M48 23c4-8 1-13-4-14-4 1-7 5-8 10z" fill="#F78FB3"/>
+  <circle cx="32" cy="35" r="22" fill="url(#pig)"/>
+  <rect x="26" y="14.500" width="12" height="3.200" rx="1.600" fill="#C95C88"/>
+  <circle cx="23.500" cy="31" r="3" fill="#59445C"/>
+  <circle cx="40.500" cy="31" r="3" fill="#59445C"/>
+  <circle cx="24.500" cy="30" r="1" fill="#fff"/>
+  <circle cx="41.500" cy="30" r="1" fill="#fff"/>
+  <ellipse cx="17" cy="40" rx="4" ry="2.600" fill="#FF8FB8" opacity=".6"/>
+  <ellipse cx="47" cy="40" rx="4" ry="2.600" fill="#FF8FB8" opacity=".6"/>
+  <ellipse cx="32" cy="41" rx="9.500" ry="7" fill="#FFC1D8" stroke="#EE86AC" stroke-width="1.500"/>
+  <ellipse cx="29" cy="41" rx="1.700" ry="2.600" fill="#C95C88"/>
+  <ellipse cx="35" cy="41" rx="1.700" ry="2.600" fill="#C95C88"/>
+</svg>

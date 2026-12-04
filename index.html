@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="id" class="motion-on" data-motion="on">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>CashFlow – Aplikasi Pencatatan Arus Keuangan Pribadi</title>
+  <meta name="description" content="CashFlow adalah aplikasi web pencatatan pemasukan dan pengeluaran pribadi. Small Steps, Better Finances.">
+  <meta name="theme-color" content="#FFD6E7">
+  <!-- Kebijakan keamanan: hanya memuat file milik aplikasi ini dan Google Fonts -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- ============================================================
+       SVG SPRITE: seluruh icon dan ornamen digambar sendiri (original)
+       ============================================================ -->
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <defs>
+      <radialGradient id="g-piggy" cx="0.36" cy="0.3" r="0.85">
+        <stop offset="0" stop-color="#FFD3E4"/>
+        <stop offset="0.55" stop-color="#FDB4CF"/>
+        <stop offset="1" stop-color="#F78FB3"/>
+      </radialGradient>
+      <linearGradient id="g-coin" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#FFF4C4"/>
+        <stop offset="1" stop-color="#FFD071"/>
+      </linearGradient>
+      <linearGradient id="g-avatar-bg" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#FFD6E7"/>
+        <stop offset="1" stop-color="#E9D5FF"/>
+      </linearGradient>
+    </defs>
+
+    <!-- Logo -->
+    <symbol id="logo-piggy" viewBox="0 0 48 48">
+      <path d="M10 16c-3-6-1-10 3-11 3 1 5 4 6 8z" fill="#F78FB3"/>
+      <path d="M38 16c3-6 1-10-3-11-3 1-5 4-6 8z" fill="#F78FB3"/>
+      <circle cx="24" cy="26" r="18" fill="url(#g-piggy)"/>
+      <rect x="19" y="9.4" width="10" height="2.6" rx="1.3" fill="#C95C88"/>
+      <circle cx="17" cy="23" r="2.4" fill="#59445C"/>
+      <circle cx="31" cy="23" r="2.4" fill="#59445C"/>
+      <circle cx="17.8" cy="22.2" r=".8" fill="#fff"/>
+      <circle cx="31.8" cy="22.2" r=".8" fill="#fff"/>
+      <ellipse cx="12" cy="30" rx="3" ry="2" fill="#FF8FB8" opacity=".6"/>
+      <ellipse cx="36" cy="30" rx="3" ry="2" fill="#FF8FB8" opacity=".6"/>
+      <ellipse cx="24" cy="31" rx="7.5" ry="5.5" fill="#FFC1D8" stroke="#EE86AC" stroke-width="1.2"/>
+      <ellipse cx="21.5" cy="31" rx="1.3" ry="2" fill="#C95C88"/>
+      <ellipse cx="26.5" cy="31" rx="1.3" ry="2" fill="#C95C88"/>
+    </symbol>
+
+    <!-- Icon navigasi dan aksi (gaya garis, mengikuti currentColor) -->
+    <symbol id="i-home" viewBox="0 0 24 24">
+      <path d="M3.5 11.2 12 4l8.500 7.200"/>
+      <path d="M5.500 10v8.500A1.500 1.500 0 0 0 7 20h10a1.500 1.500 0 0 0 1.500-1.500V10"/>
+      <path d="M12 16.800c-1.600-1.200-2.600-2-2.600-3.200a1.400 1.400 0 0 1 2.600-.7 1.400 1.400 0 0 1 2.600.7c0 1.200-1 2-2.600 3.200z"/>
+    </symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-receipt" viewBox="0 0 24 24">
+      <path d="M6 3.500h12v17l-2-1.400-2 1.400-2-1.400-2 1.400-2-1.400-2 1.400z"/>
+      <path d="M9 8.500h6M9 12h6M9 15.500h3.500"/>
+    </symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24">
+      <path d="M4 20h16"/>
+      <rect x="5.500" y="11" width="3.400" height="6.500" rx="1.200"/>
+      <rect x="10.300" y="6" width="3.400" height="11.500" rx="1.200"/>
+      <rect x="15.100" y="9" width="3.400" height="8.500" rx="1.200"/>
+    </symbol>
+    <symbol id="i-info" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="8.500"/>
+      <path d="M12 11v5"/>
+      <circle cx="12" cy="8" r=".8" fill="currentColor" stroke="none"/>
+    </symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24">
+      <path d="M5 7h7M16 7h3M5 12h3M12 12h7M5 17h9M18 17h1"/>
+      <circle cx="14" cy="7" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="16" cy="17" r="2"/>
+    </symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24">
+      <path d="M4.500 19.500l1-4.200L16.200 4.600a1.800 1.800 0 0 1 2.600 0l.6.6a1.800 1.800 0 0 1 0 2.600L8.700 18.500z"/>
+      <path d="M14.500 6.500l3 3"/>
+    </symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24">
+      <path d="M4.500 7h15"/>
+      <path d="M9.500 7V5.200A1.200 1.200 0 0 1 10.700 4h2.600a1.200 1.200 0 0 1 1.200 1.200V7"/>
+      <path d="M6.500 7l.8 11.200a2 2 0 0 0 2 1.800h5.400a2 2 0 0 0 2-1.800L17.500 7"/>
+      <path d="M10.200 11v5M13.800 11v5"/>
+    </symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4 4"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11"/><path d="M7.500 11l4.500 4.500 4.500-4.500"/><path d="M5 19.500h14"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15.500v-11"/><path d="M7.500 9L12 4.500 16.500 9"/><path d="M5 19.500h14"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6.500 6.500l11 11M17.500 6.500l-11 11"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24">
+      <rect x="4" y="5.500" width="16" height="14.500" rx="3"/>
+      <path d="M4 10h16M8.500 3.500v4M15.500 3.500v4"/>
+    </symbol>
+    <symbol id="i-arrow-in" viewBox="0 0 24 24"><path d="M17.500 5.500l-9 9"/><path d="M8.500 8v6.500H15"/><path d="M5 19.500h14"/></symbol>
+    <symbol id="i-arrow-out" viewBox="0 0 24 24"><path d="M7 15l9-9"/><path d="M9.500 6H16v6.500"/><path d="M5 19.500h14"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24">
+      <path d="M4 8.500A2.500 2.500 0 0 1 6.500 6H17a2 2 0 0 1 2 2v1"/>
+      <rect x="4" y="8.500" width="16.500" height="11" rx="2.600"/>
+      <path d="M20.500 12.500h-3.200a1.800 1.800 0 0 0 0 3.600h3.200"/>
+    </symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 4c.7 4.200 2.200 6.300 7 8-4.800 1.700-6.300 3.800-7 8-.7-4.200-2.200-6.300-7-8 4.800-1.700 6.300-3.800 7-8z"/></symbol>
+    <symbol id="i-warning" viewBox="0 0 24 24">
+      <path d="M12 4.500l8.500 14.500h-17z"/><path d="M12 10v4"/>
+      <circle cx="12" cy="16.600" r=".8" fill="currentColor" stroke="none"/>
+    </symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 19.500s-7.500-4.600-7.500-10.200A4.300 4.300 0 0 1 12 7.200a4.300 4.300 0 0 1 7.500 2.100c0 5.600-7.500 10.200-7.500 10.200z"/></symbol>
+    <symbol id="i-wand" viewBox="0 0 24 24">
+      <path d="M5 19l10-10"/><path d="M13.500 7.500l3 3"/>
+      <path d="M18 3.500v3M16.500 5h3M8 4.500v2M7 5.500h2M19 12v2M18 13h2"/>
+    </symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.200-5.100"/><path d="M19 5v4.200h-4.200"/></symbol>
+    <symbol id="i-database" viewBox="0 0 24 24">
+      <ellipse cx="12" cy="6.500" rx="7" ry="3"/>
+      <path d="M5 6.500v11c0 1.700 3.100 3 7 3s7-1.300 7-3v-11"/>
+      <path d="M5 12c0 1.700 3.100 3 7 3s7-1.300 7-3"/>
+    </symbol>
+    <symbol id="i-rocket" viewBox="0 0 24 24">
+      <path d="M12 3.500c3 2.400 4.500 5.600 4.500 9.200 0 1.400-.3 2.800-.8 4.100H8.300a11 11 0 0 1-.8-4.100c0-3.600 1.500-6.800 4.500-9.200z"/>
+      <circle cx="12" cy="10.500" r="1.800"/>
+      <path d="M8 14.500l-2.500 2.200.6 2.800 2.600-1.700M16 14.500l2.500 2.200-.6 2.800-2.600-1.700M10.500 19.500c.4.900.9 1.500 1.500 2 .6-.5 1.100-1.100 1.500-2"/>
+    </symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="M8.500 7.500L4 12l4.500 4.500M15.500 7.500L20 12l-4.500 4.500M13.500 5l-3 14"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24">
+      <circle cx="9" cy="9" r="3.200"/><path d="M3.500 19c.4-3.200 2.600-5 5.500-5s5.100 1.800 5.500 5"/>
+      <circle cx="16.800" cy="9.800" r="2.400"/><path d="M16 14.200c2.400.1 4.100 1.600 4.500 4.300"/>
+    </symbol>
+    <symbol id="i-target" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4.200"/>
+      <circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/>
+    </symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24">
+      <path d="M9 17.500h6M10 20.500h4"/>
+      <path d="M12 3.500a6 6 0 0 0-3.600 10.800c.6.500 1 1.200 1 2v.2h5.200v-.2c0-.8.4-1.500 1-2A6 6 0 0 0 12 3.500z"/>
+    </symbol>
+    <symbol id="i-flow" viewBox="0 0 24 24">
+      <rect x="3.500" y="4" width="6" height="5" rx="1.500"/><rect x="14.500" y="15" width="6" height="5" rx="1.500"/>
+      <path d="M9.500 6.500H14a3 3 0 0 1 3 3V15"/>
+    </symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24">
+      <rect x="7" y="3.500" width="10" height="17" rx="2.600"/><path d="M10.500 17.500h3"/>
+    </symbol>
+
+    <!-- Icon kategori (garis + isian lembut) -->
+    <symbol id="i-cat-wallet" viewBox="0 0 24 24">
+      <path d="M4 8.500A2.500 2.500 0 0 1 6.500 6H17a2 2 0 0 1 2 2v1"/>
+      <rect x="4" y="8.500" width="16.500" height="11" rx="2.600" fill="currentColor" fill-opacity=".16"/>
+      <path d="M20.500 12.500h-3.200a1.800 1.800 0 0 0 0 3.600h3.200"/>
+    </symbol>
+    <symbol id="i-cat-salary" viewBox="0 0 24 24">
+      <rect x="3" y="6.500" width="18" height="11" rx="2.400" fill="currentColor" fill-opacity=".16"/>
+      <circle cx="12" cy="12" r="2.600"/><path d="M6.500 10v4M17.500 10v4"/>
+    </symbol>
+    <symbol id="i-cat-gift" viewBox="0 0 24 24">
+      <rect x="4.500" y="10.600" width="15" height="9.400" rx="2" fill="currentColor" fill-opacity=".16"/>
+      <rect x="3.500" y="7" width="17" height="3.600" rx="1.400"/>
+      <path d="M12 7v13"/>
+      <path d="M12 7c-1.200-3-4.800-3.400-4.800-1.200C7.200 7 9.800 7 12 7zM12 7c1.200-3 4.800-3.400 4.800-1.200C16.800 7 14.200 7 12 7z"/>
+    </symbol>
+    <symbol id="i-cat-bonus" viewBox="0 0 24 24">
+      <path d="M12 3.800l2.400 4.900 5.400.8-3.900 3.800.9 5.400-4.800-2.600-4.800 2.600.9-5.400-3.900-3.800 5.400-.8z" fill="currentColor" fill-opacity=".16"/>
+    </symbol>
+    <symbol id="i-cat-sale" viewBox="0 0 24 24">
+      <path d="M3.800 12.600V5.800a2 2 0 0 1 2-2h6.800a2 2 0 0 1 1.400.6l6 6a2 2 0 0 1 0 2.800l-6.800 6.800a2 2 0 0 1-2.800 0l-6-6a2 2 0 0 1-.6-1.400z" fill="currentColor" fill-opacity=".16"/>
+      <circle cx="8.400" cy="8.400" r="1.300"/>
+    </symbol>
+    <symbol id="i-cat-other" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="8.500" fill="currentColor" fill-opacity=".16"/>
+      <circle cx="8.200" cy="12" r="1" fill="currentColor" stroke="none"/>
+      <circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/>
+      <circle cx="15.800" cy="12" r="1" fill="currentColor" stroke="none"/>
+    </symbol>
+    <symbol id="i-cat-food" viewBox="0 0 24 24">
+      <path d="M6.500 8.500h11l-1.200 10.200a2 2 0 0 1-2 1.800H9.700a2 2 0 0 1-2-1.800z" fill="currentColor" fill-opacity=".16"/>
+      <path d="M5.500 8.500h13"/><path d="M13 8.500l1.600-5"/>
+      <circle cx="10" cy="16.500" r=".9" fill="currentColor" stroke="none"/>
+      <circle cx="12.600" cy="17.300" r=".9" fill="currentColor" stroke="none"/>
+      <circle cx="14" cy="15.200" r=".9" fill="currentColor" stroke="none"/>
+    </symbol>
+    <symbol id="i-cat-transport" viewBox="0 0 24 24">
+      <rect x="5" y="4" width="14" height="13.500" rx="3" fill="currentColor" fill-opacity=".16"/>
+      <path d="M5 11.500h14M9 7.500h6M7.500 17.500v2M16.500 17.500v2"/>
+      <circle cx="8.500" cy="14.500" r=".9" fill="currentColor" stroke="none"/>
+      <circle cx="15.500" cy="14.500" r=".9" fill="currentColor" stroke="none"/>
+    </symbol>
+    <symbol id="i-cat-shopping" viewBox="0 0 24 24">
+      <path d="M5.500 8.500h13l-1 10.300a2 2 0 0 1-2 1.700h-7a2 2 0 0 1-2-1.700z" fill="currentColor" fill-opacity=".16"/>
+      <path d="M9 8.500V7a3 3 0 0 1 6 0v1.500"/>
+      <path d="M12 16.600c-1.300-1-2.100-1.600-2.100-2.600a1.100 1.100 0 0 1 2.100-.5 1.100 1.100 0 0 1 2.100.5c0 1-.8 1.600-2.100 2.600z"/>
+    </symbol>
+    <symbol id="i-cat-education" viewBox="0 0 24 24">
+      <path d="M2.800 9.500 12 5l9.200 4.500L12 14z" fill="currentColor" fill-opacity=".16"/>
+      <path d="M6.500 11.600v4.200c1.500 1.500 3.400 2.200 5.500 2.200s4-.7 5.500-2.200v-4.200"/>
+      <path d="M21.200 9.500v5"/>
+    </symbol>
+    <symbol id="i-cat-beauty" viewBox="0 0 24 24">
+      <rect x="7" y="12" width="8" height="8.500" rx="1.600" fill="currentColor" fill-opacity=".16"/>
+      <path d="M8.500 12V9.500h5V12"/><path d="M9.200 9.500V5.600l3.600-2.100v6"/>
+      <path d="M18.500 5v3M17 6.500h3"/>
+    </symbol>
+    <symbol id="i-cat-fun" viewBox="0 0 24 24">
+      <path d="M3.500 9V7.500a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2V9a3 3 0 0 0 0 6v1.500a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2V15a3 3 0 0 0 0-6z" fill="currentColor" fill-opacity=".16"/>
+      <path d="M12 9.300l.9 1.800 2 .3-1.450 1.400.35 2-1.800-.95-1.800.95.35-2L9.100 11.400l2-.3z"/>
+    </symbol>
+    <symbol id="i-cat-health" viewBox="0 0 24 24">
+      <path d="M12 20s-7.500-4.400-7.500-10A4.300 4.300 0 0 1 12 7.600 4.300 4.300 0 0 1 19.500 10c0 5.600-7.500 10-7.500 10z" fill="currentColor" fill-opacity=".16"/>
+      <path d="M7.500 12.500h2.300l1.200-2.200 1.900 4 1.200-1.800h2.400"/>
+    </symbol>
+    <symbol id="i-cat-bill" viewBox="0 0 24 24">
+      <path d="M6.500 3.500h11v17l-1.800-1.300-1.900 1.300-1.800-1.300-1.800 1.300-1.900-1.300-1.800 1.300z" fill="currentColor" fill-opacity=".16"/>
+      <path d="M12.800 7.500l-2.800 4h3.600l-2.400 4"/>
+    </symbol>
+
+    <!-- Ornamen dekoratif (isian, mengikuti currentColor) -->
+    <symbol id="d-heart" viewBox="0 0 24 24"><path d="M12 20.500s-8-4.900-8-11A4.600 4.600 0 0 1 12 6.900 4.600 4.600 0 0 1 20 9.500c0 6.100-8 11-8 11z"/></symbol>
+    <symbol id="d-flower" viewBox="0 0 24 24">
+      <circle cx="12" cy="6.400" r="3.900"/><circle cx="17.300" cy="10.300" r="3.900"/><circle cx="15.300" cy="16.500" r="3.900"/>
+      <circle cx="8.700" cy="16.500" r="3.900"/><circle cx="6.700" cy="10.300" r="3.900"/>
+      <circle cx="12" cy="12" r="3" fill="#FFF3C4"/>
+    </symbol>
+    <symbol id="d-sparkle" viewBox="0 0 24 24"><path d="M12 2c.6 5.200 2.800 8.400 10 10-7.200 1.600-9.400 4.800-10 10-.6-5.200-2.800-8.400-10-10 7.200-1.600 9.400-4.800 10-10z"/></symbol>
+    <symbol id="d-star" viewBox="0 0 24 24"><path d="M12 3.800l2.400 4.900 5.400.8-3.900 3.800.9 5.400-4.800-2.600-4.800 2.600.9-5.400-3.900-3.800 5.400-.8z" stroke="currentColor" stroke-width="1.600" stroke-linejoin="round"/></symbol>
+    <symbol id="d-cloud" viewBox="0 0 24 24"><path d="M6.500 18.500a4.500 4.500 0 0 1-.4-8.980A6 6 0 0 1 17.600 8.600a5 5 0 0 1-.1 9.900z"/></symbol>
+    <symbol id="d-bow" viewBox="0 0 24 24">
+      <path d="M10.600 13.500 8 20l2.600-1.200L12 21l1.400-2.200L16 20l-2.600-6.500z" opacity=".8"/>
+      <path d="M12 12c-2.500-3.500-6.500-5-8.500-4-1 2.500-1 5.500 0 8 2 1 6-.5 8.500-4z"/>
+      <path d="M12 12c2.500-3.500 6.500-5 8.500-4 1 2.500 1 5.500 0 8-2 1-6-.5-8.500-4z"/>
+      <circle cx="12" cy="12" r="2.200" fill="#fff" opacity=".85"/>
+    </symbol>
+    <symbol id="d-coin" viewBox="0 0 40 40">
+      <circle cx="20" cy="20" r="18" fill="url(#g-coin)" stroke="#F0B95B" stroke-width="2.500"/>
+      <circle cx="20" cy="20" r="12.500" fill="none" stroke="#F6C766" stroke-width="1.600" stroke-dasharray="2 3"/>
+      <path d="M20 27c-5-3.500-7.600-6-7.600-9.200a4.200 4.200 0 0 1 7.600-2.300 4.200 4.200 0 0 1 7.600 2.300c0 3.200-2.600 5.700-7.600 9.200z" fill="#F0B95B"/>
+    </symbol>
+  </svg>
+
+  <!-- ============================================================
+       BACKGROUND ANIMASI (di belakang konten, tidak bisa diklik)
+       ============================================================ -->
+  <div class="bg-decor" aria-hidden="true">
+    <div class="bg-decor__gradient"></div>
+    <div class="bg-decor__blob bg-decor__blob--1"></div>
+    <div class="bg-decor__blob bg-decor__blob--2"></div>
+    <div class="bg-decor__blob bg-decor__blob--3"></div>
+    <div class="bg-decor__blob bg-decor__blob--4"></div>
+    <div class="bg-decor__items" id="bgItems"></div>
+  </div>
+
+  <!-- ============================================================
+       SPLASH SCREEN (hanya tampil sekali saat aplikasi dibuka)
+       ============================================================ -->
+  <div class="splash" id="splash" role="status" aria-label="Memuat CashFlow">
+    <div class="splash__decor" aria-hidden="true">
+      <svg class="deco splash__sparkle splash__sparkle--1"><use href="#d-sparkle"/></svg>
+      <svg class="deco splash__sparkle splash__sparkle--2"><use href="#d-sparkle"/></svg>
+      <svg class="deco splash__sparkle splash__sparkle--3"><use href="#d-sparkle"/></svg>
+      <svg class="deco splash__sparkle splash__sparkle--4"><use href="#d-heart"/></svg>
+      <svg class="deco splash__sparkle splash__sparkle--5"><use href="#d-flower"/></svg>
+      <span class="coin splash__coin splash__coin--1"><svg class="coin__face" viewBox="0 0 40 40"><use href="#d-coin"/></svg></span>
+      <span class="coin splash__coin splash__coin--2"><svg class="coin__face" viewBox="0 0 40 40"><use href="#d-coin"/></svg></span>
+    </div>
+    <div class="splash__content">
+      <div class="splash__mascot">
+        <!-- Maskot celengan babi: digambar sekali di sini, lalu digandakan oleh JavaScript.
+             Tiap bagian yang bergerak adalah lapisan SVG sendiri supaya animasinya ringan (dikerjakan GPU). -->
+        <div class="mascot" id="mascotSource" role="img" aria-label="Maskot celengan babi CashFlow" data-mood="happy">
+          <svg class="mascot__layer mascot__shadow" viewBox="0 0 320 300" aria-hidden="true" focusable="false"><ellipse cx="160" cy="278" rx="88" ry="11" fill="#59445C"/></svg>
+          <div class="mascot__bob">
+            <svg class="mascot__layer mascot__tail" viewBox="0 0 320 300" aria-hidden="true" focusable="false"><path d="M250 178c16-8 26 6 15 14-9 6-15-5-6-9" fill="none" stroke="#EE86AC" stroke-width="6" stroke-linecap="round"/></svg>
+            <svg class="mascot__layer" viewBox="0 0 320 300" aria-hidden="true" focusable="false">
+              <rect x="104" y="226" width="28" height="42" rx="13" fill="#EE86AC"/>
+              <rect x="188" y="226" width="28" height="42" rx="13" fill="#EE86AC"/>
+            </svg>
+            <svg class="mascot__layer mascot__ear mascot__ear--l" viewBox="0 0 320 300" aria-hidden="true" focusable="false">
+              <path d="M96 124C80 96 86 74 104 70c14 6 24 22 28 38z" fill="#F78FB3"/>
+              <path d="M100 114c-8-16-6-28 4-33 8 5 14 14 17 25z" fill="#FFD6E7"/>
+            </svg>
+            <svg class="mascot__layer mascot__ear mascot__ear--r" viewBox="0 0 320 300" aria-hidden="true" focusable="false">
+              <path d="M224 124c16-28 10-50-8-54-14 6-24 22-28 38z" fill="#F78FB3"/>
+              <path d="M220 114c8-16 6-28-4-33-8 5-14 14-17 25z" fill="#FFD6E7"/>
+            </svg>
+            <div class="mascot__body">
+              <svg class="mascot__layer" viewBox="0 0 320 300" aria-hidden="true" focusable="false">
+                <ellipse cx="160" cy="176" rx="98" ry="82" fill="url(#g-piggy)"/>
+                <ellipse cx="122" cy="132" rx="34" ry="15" fill="#fff" opacity=".35" transform="rotate(-24 122 132)"/>
+                <rect x="136" y="100" width="48" height="9" rx="4.5" fill="#C95C88"/>
+                <g class="mascot__brows">
+                  <path d="M111 152l21-7" fill="none" stroke="#59445C" stroke-width="3.6" stroke-linecap="round"/>
+                  <path d="M209 152l-21-7" fill="none" stroke="#59445C" stroke-width="3.6" stroke-linecap="round"/>
+                </g>
+                <ellipse cx="100" cy="192" rx="14" ry="9" fill="#FF8FB8" opacity=".6"/>
+                <ellipse cx="220" cy="192" rx="14" ry="9" fill="#FF8FB8" opacity=".6"/>
+                <ellipse cx="160" cy="193" rx="27" ry="20" fill="#FFB7D1" stroke="#EE86AC" stroke-width="2.5"/>
+                <ellipse cx="151" cy="193" rx="4.2" ry="6.5" fill="#C95C88"/>
+                <ellipse cx="169" cy="193" rx="4.2" ry="6.5" fill="#C95C88"/>
+                <path class="mascot__mouth mascot__mouth--happy" d="M146 221q14 13 28 0" fill="none" stroke="#B84468" stroke-width="3.6" stroke-linecap="round"/>
+                <path class="mascot__mouth mascot__mouth--sad" d="M148 229q12-10 24 0" fill="none" stroke="#B84468" stroke-width="3.6" stroke-linecap="round"/>
+              </svg>
+              <svg class="mascot__layer mascot__eye mascot__eye--l" viewBox="0 0 320 300" aria-hidden="true" focusable="false">
+                <circle cx="124" cy="167" r="9" fill="#59445C"/>
+                <circle cx="127" cy="164" r="3.2" fill="#fff"/>
+                <circle cx="121.5" cy="170.5" r="1.4" fill="#fff" opacity=".8"/>
+              </svg>
+              <svg class="mascot__layer mascot__eye mascot__eye--r" viewBox="0 0 320 300" aria-hidden="true" focusable="false">
+                <circle cx="196" cy="167" r="9" fill="#59445C"/>
+                <circle cx="199" cy="164" r="3.2" fill="#fff"/>
+                <circle cx="193.5" cy="170.5" r="1.4" fill="#fff" opacity=".8"/>
+              </svg>
+              <svg class="mascot__layer mascot__tear" viewBox="0 0 320 300" aria-hidden="true" focusable="false"><path d="M226 150c4 6 6 9 6 12a6 6 0 0 1-12 0c0-3 2-6 6-12z" fill="#BFE3F5"/></svg>
+            </div>
+            <svg class="mascot__layer mascot__bow" viewBox="0 0 320 300" aria-hidden="true" focusable="false">
+              <g transform="translate(206 100) rotate(16)">
+                <path d="M0 0c-5-9-15-12-19-9-2 6-2 12 0 18 4 3 14 0 19-9z" fill="#CDB4DB"/>
+                <path d="M0 0c5-9 15-12 19-9 2 6 2 12 0 18-4 3-14 0-19-9z" fill="#CDB4DB"/>
+                <circle r="5" fill="#B79BCB"/>
+              </g>
+            </svg>
+            <svg class="mascot__layer" viewBox="0 0 320 300" aria-hidden="true" focusable="false">
+              <rect x="126" y="238" width="28" height="34" rx="13" fill="#F78FB3"/>
+              <rect x="168" y="238" width="28" height="34" rx="13" fill="#F78FB3"/>
+            </svg>
+            <svg class="mascot__layer mascot__coin" viewBox="0 0 320 300" aria-hidden="true" focusable="false">
+              <circle cx="160" cy="80" r="16" fill="url(#g-coin)" stroke="#F0B95B" stroke-width="2.5"/>
+              <path d="M160 87c-5-3.6-8-6.4-8-9.6a4.3 4.3 0 0 1 8-2.2 4.3 4.3 0 0 1 8 2.2c0 3.2-3 6-8 9.6z" fill="#F0B95B"/>
+            </svg>
+            <svg class="mascot__layer mascot__star mascot__star--1" viewBox="0 0 320 300" aria-hidden="true" focusable="false"><path d="M118 74c1 4.8 3.2 7 8 8-4.8 1-7 3.2-8 8-1-4.8-3.2-7-8-8 4.8-1 7-3.2 8-8z" fill="#FFD071"/></svg>
+            <svg class="mascot__layer mascot__star mascot__star--2" viewBox="0 0 320 300" aria-hidden="true" focusable="false"><path d="M160 48c1 4.8 3.2 7 8 8-4.8 1-7 3.2-8 8-1-4.8-3.2-7-8-8 4.8-1 7-3.2 8-8z" fill="#F78FB3"/></svg>
+            <svg class="mascot__layer mascot__star mascot__star--3" viewBox="0 0 320 300" aria-hidden="true" focusable="false"><path d="M204 70c1 4.8 3.2 7 8 8-4.8 1-7 3.2-8 8-1-4.8-3.2-7-8-8 4.8-1 7-3.2 8-8z" fill="#CDB4DB"/></svg>
+          </div>
+        </div>
+      </div>
+      <p class="splash__logo">CashFlow</p>
+      <p class="splash__tagline">Your cute little finance companion.</p>
+      <div class="splash__loader" aria-hidden="true"><span></span><span></span><span></span></div>
+    </div>
+  </div>
+
+  <a class="skip-link" href="#main">Lewati ke konten utama</a>
+
+  <!-- ============================================================
+       KERANGKA APLIKASI
+       ============================================================ -->
+  <div class="app" id="app">
+
+    <!-- Sidebar (desktop) -->
+    <aside class="sidebar" aria-label="Navigasi utama">
+      <div class="sidebar__panel">
+        <a class="brand" href="#/dashboard" aria-label="CashFlow, buka Dashboard">
+          <span class="brand__logo"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#logo-piggy"/></svg></span>
+          <span class="brand__text">
+            <span class="brand__name">CashFlow</span>
+            <span class="brand__tagline">Small Steps, Better Finances.</span>
+          </span>
+        </a>
+
+        <nav class="nav" aria-label="Menu aplikasi">
+          <a class="nav__link" href="#/dashboard" data-nav="dashboard">
+            <span class="nav__icon"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg></span>
+            <span class="nav__label">Dashboard</span>
+          </a>
+          <a class="nav__link" href="#/tambah" data-nav="tambah">
+            <span class="nav__icon"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span>
+            <span class="nav__label">Tambah Transaksi</span>
+          </a>
+          <a class="nav__link" href="#/riwayat" data-nav="riwayat">
+            <span class="nav__icon"><svg class="icon" aria-hidden="true"><use href="#i-receipt"/></svg></span>
+            <span class="nav__label">Riwayat Transaksi</span>
+          </a>
+          <a class="nav__link" href="#/laporan" data-nav="laporan">
+            <span class="nav__icon"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg></span>
+            <span class="nav__label">Laporan Keuangan</span>
+          </a>
+          <a class="nav__link" href="#/tentang" data-nav="tentang">
+            <span class="nav__icon"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg></span>
+            <span class="nav__label">Tentang Aplikasi</span>
+          </a>
+        </nav>
+
+        <div class="sidebar__balance">
+          <svg class="deco sidebar__balance-deco" aria-hidden="true"><use href="#d-heart"/></svg>
+          <span class="sidebar__balance-label">Saldo saat ini</span>
+          <strong class="sidebar__balance-value" id="sidebarBalance">Rp 0</strong>
+        </div>
+
+        <div class="sidebar__footer">
+          <div class="switch-row">
+            <span class="switch-row__label" id="motionToggleLabel">
+              <svg class="icon" aria-hidden="true"><use href="#i-sparkle"/></svg>
+              Animasi dekoratif
+            </span>
+            <button type="button" class="switch" role="switch" aria-checked="true" aria-labelledby="motionToggleLabel" data-motion-toggle>
+              <span class="switch__thumb"></span>
+            </button>
+          </div>
+          <button type="button" class="btn btn--ghost btn--block" data-open-settings>
+            <svg class="icon" aria-hidden="true"><use href="#i-settings"/></svg>
+            Pengaturan &amp; Data
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Top bar (mobile) -->
+    <header class="topbar">
+      <a class="brand brand--compact" href="#/dashboard" aria-label="CashFlow, buka Dashboard">
+        <span class="brand__logo"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#logo-piggy"/></svg></span>
+        <span class="brand__name">CashFlow</span>
+      </a>
+      <button type="button" class="icon-btn icon-btn--glass" data-open-settings aria-label="Buka pengaturan dan data">
+        <svg class="icon" aria-hidden="true"><use href="#i-settings"/></svg>
+      </button>
+    </header>
+
+    <main class="main" id="main" tabindex="-1">
+
+      <!-- ====================== DASHBOARD ====================== -->
+      <section class="page" id="page-dashboard" data-page="dashboard" aria-labelledby="dashTitle" hidden>
+        <div class="hero">
+          <div class="hero__ribbon ribbon-wave" aria-hidden="true">
+            <svg viewBox="0 0 1200 40" preserveAspectRatio="none"><path d="M0 20Q75 0 150 20T300 20T450 20T600 20T750 20T900 20T1050 20T1200 20"/></svg>
+          </div>
+          <div class="hero__text">
+            <span class="chip chip--date">
+              <svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>
+              <span id="todayDate">Hari ini</span>
+            </span>
+            <h1 class="hero__title" id="dashTitle">Halo, Gisella!&nbsp;<span class="hero__heart" aria-hidden="true">♡</span></h1>
+            <p class="hero__subtitle">Yuk, kelola keuanganmu dengan cara yang lebih menyenangkan!</p>
+            <p class="hero__tagline">Small Steps, Better Finances.</p>
+          </div>
+          <div class="hero__art" aria-hidden="true">
+            <svg class="deco hero__deco hero__deco--cloud"><use href="#d-cloud"/></svg>
+            <svg class="deco hero__deco hero__deco--flower1"><use href="#d-flower"/></svg>
+            <svg class="deco hero__deco hero__deco--flower2"><use href="#d-flower"/></svg>
+            <svg class="deco hero__deco hero__deco--heart1"><use href="#d-heart"/></svg>
+            <svg class="deco hero__deco hero__deco--heart2"><use href="#d-heart"/></svg>
+            <svg class="deco hero__deco hero__deco--sparkle1"><use href="#d-sparkle"/></svg>
+            <svg class="deco hero__deco hero__deco--sparkle2"><use href="#d-sparkle"/></svg>
+            <svg class="deco hero__deco hero__deco--sparkle3"><use href="#d-sparkle"/></svg>
+            <span class="coin hero__coin hero__coin--1"><svg class="coin__face" viewBox="0 0 40 40"><use href="#d-coin"/></svg></span>
+            <span class="coin hero__coin hero__coin--2"><svg class="coin__face" viewBox="0 0 40 40"><use href="#d-coin"/></svg></span>
+            <span class="coin hero__coin hero__coin--3"><svg class="coin__face" viewBox="0 0 40 40"><use href="#d-coin"/></svg></span>
+            <div class="hero__mascot" id="heroMascot"></div>
+          </div>
+        </div>
+
+        <div class="notice notice--warn" id="storageNotice" role="status" hidden>
+          <svg class="icon" aria-hidden="true"><use href="#i-warning"/></svg>
+          <p id="storageNoticeText"></p>
+        </div>
+
+        <div class="notice notice--demo" id="demoBanner" hidden>
+          <svg class="icon" aria-hidden="true"><use href="#i-wand"/></svg>
+          <p>Kamu sedang melihat <strong>data demo</strong>. Transaksi bertanda “Demo” hanyalah contoh, bukan catatan aslimu.</p>
+          <button type="button" class="btn btn--ghost btn--sm" data-action="clear-demo">Hapus Data Demo</button>
+        </div>
+
+        <div class="notice notice--soft" id="balanceWarning" role="status" hidden>
+          <svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg>
+          <p>Pengeluaranmu lebih besar dari pemasukan. Yuk, periksa kembali catatanmu!</p>
+        </div>
+
+        <div class="summary-grid">
+          <article class="summary-card summary-card--balance">
+            <span class="summary-card__shine" aria-hidden="true"></span>
+            <svg class="deco summary-card__deco" aria-hidden="true"><use href="#d-sparkle"/></svg>
+            <span class="summary-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-wallet"/></svg></span>
+            <p class="summary-card__label">Total Saldo</p>
+            <p class="summary-card__value" id="sumBalance">Rp 0</p>
+            <p class="summary-card__caption" id="sumBalanceCaption">Pemasukan dikurangi pengeluaran</p>
+          </article>
+          <article class="summary-card summary-card--income">
+            <span class="summary-card__shine" aria-hidden="true"></span>
+            <svg class="deco summary-card__deco" aria-hidden="true"><use href="#d-flower"/></svg>
+            <span class="summary-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-arrow-in"/></svg></span>
+            <p class="summary-card__label">Total Pemasukan</p>
+            <p class="summary-card__value" id="sumIncome">Rp 0</p>
+            <p class="summary-card__caption" id="sumIncomeCaption">0 transaksi</p>
+          </article>
+          <article class="summary-card summary-card--expense">
+            <span class="summary-card__shine" aria-hidden="true"></span>
+            <svg class="deco summary-card__deco" aria-hidden="true"><use href="#d-heart"/></svg>
+            <span class="summary-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-arrow-out"/></svg></span>
+            <p class="summary-card__label">Total Pengeluaran</p>
+            <p class="summary-card__value" id="sumExpense">Rp 0</p>
+            <p class="summary-card__caption" id="sumExpenseCaption">0 transaksi</p>
+          </article>
+        </div>
+
+        <div class="quick-actions" aria-label="Aksi cepat">
+          <a class="btn btn--income btn--lg btn--pulse" href="#/tambah/pemasukan">
+            <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>
+            Pemasukan
+          </a>
+          <a class="btn btn--expense btn--lg btn--pulse btn--pulse-delay" href="#/tambah/pengeluaran">
+            <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>
+            Pengeluaran
+          </a>
+        </div>
+
+        <!-- Tampil kalau belum ada transaksi sama sekali -->
+        <div class="card" id="dashEmpty" hidden></div>
+
+        <div id="dashContent">
+          <div class="dash-grid">
+            <section class="card chart-card dash-grid__bar" aria-labelledby="dashBarTitle">
+              <header class="card__head">
+                <div>
+                  <h2 class="card__title" id="dashBarTitle">Pemasukan vs Pengeluaran</h2>
+                  <p class="card__subtitle">6 bulan terakhir</p>
+                </div>
+                <ul class="legend legend--inline" aria-hidden="true">
+                  <li><span class="legend__dot legend__dot--income"></span>Pemasukan</li>
+                  <li><span class="legend__dot legend__dot--expense"></span>Pengeluaran</li>
+                </ul>
+              </header>
+              <div class="chart" id="dashBarChart"></div>
+            </section>
+
+            <section class="card chart-card dash-grid__donut" aria-labelledby="dashDonutTitle">
+              <header class="card__head">
+                <div>
+                  <h2 class="card__title" id="dashDonutTitle">Pengeluaran per Kategori</h2>
+                  <p class="card__subtitle" id="dashDonutSubtitle">Bulan ini</p>
+                </div>
+              </header>
+              <div class="donut-wrap">
+                <div class="chart chart--donut" id="dashDonutChart"></div>
+                <ul class="legend legend--list" id="dashDonutLegend"></ul>
+              </div>
+            </section>
+
+            <section class="card month-card dash-grid__month" aria-labelledby="monthTitle">
+              <header class="card__head">
+                <div>
+                  <h2 class="card__title" id="monthTitle">Ringkasan Bulan Ini</h2>
+                  <p class="card__subtitle" id="monthLabel">—</p>
+                </div>
+              </header>
+              <dl class="month-stats">
+                <div class="month-stats__row"><dt>Pemasukan</dt><dd class="text-income" id="monthIncome">Rp 0</dd></div>
+                <div class="month-stats__row"><dt>Pengeluaran</dt><dd class="text-expense" id="monthExpense">Rp 0</dd></div>
+                <div class="month-stats__row"><dt>Selisih</dt><dd id="monthNet">Rp 0</dd></div>
+                <div class="month-stats__row"><dt>Jumlah transaksi</dt><dd id="monthCount">0</dd></div>
+              </dl>
+              <div class="progress" role="img" aria-labelledby="monthProgressLabel">
+                <div class="progress__track"><div class="progress__fill" id="monthProgressFill"></div></div>
+                <p class="progress__label" id="monthProgressLabel">Belum ada pemasukan bulan ini.</p>
+              </div>
+              <p class="month-card__status" id="monthStatus" data-tone="neutral">
+                <svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg>
+                <span id="monthStatusText"></span>
+              </p>
+            </section>
+
+            <section class="card dash-grid__recent" aria-labelledby="recentTitle">
+              <header class="card__head">
+                <div>
+                  <h2 class="card__title" id="recentTitle">Transaksi Terbaru</h2>
+                  <p class="card__subtitle">Maksimal lima catatan terakhir</p>
+                </div>
+              </header>
+              <ul class="tx-list tx-list--compact" id="recentList"></ul>
+              <div class="card__foot">
+                <a class="btn btn--ghost" href="#/riwayat">
+                  Lihat Semua Transaksi
+                  <svg class="icon" aria-hidden="true"><use href="#i-receipt"/></svg>
+                </a>
+              </div>
+            </section>
+
+            <section class="card quote-card dash-grid__quote" aria-label="Kalimat motivasi">
+              <svg class="deco quote-card__deco quote-card__deco--1" aria-hidden="true"><use href="#d-flower"/></svg>
+              <svg class="deco quote-card__deco quote-card__deco--2" aria-hidden="true"><use href="#d-sparkle"/></svg>
+              <svg class="deco quote-card__deco quote-card__deco--3" aria-hidden="true"><use href="#d-bow"/></svg>
+              <svg class="deco quote-card__deco quote-card__deco--4" aria-hidden="true"><use href="#d-heart"/></svg>
+              <svg class="deco quote-card__deco quote-card__deco--5" aria-hidden="true"><use href="#d-cloud"/></svg>
+              <svg class="deco quote-card__deco quote-card__deco--6" aria-hidden="true"><use href="#d-heart"/></svg>
+              <p class="quote-card__eyebrow">Daily reminder</p>
+              <p class="quote-card__text" id="quoteText">Sedikit demi sedikit, keuanganmu jadi lebih baik!</p>
+              <span class="quote-card__sign">with love, CashFlow ♡</span>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================== TAMBAH TRANSAKSI ====================== -->
+      <section class="page" id="page-tambah" data-page="tambah" aria-labelledby="addTitle" hidden>
+        <header class="page-head">
+          <div>
+            <p class="page-head__eyebrow">New note</p>
+            <h1 class="page-head__title" id="addTitle">Tambah Transaksi</h1>
+            <p class="page-head__text">Catat pemasukan atau pengeluaranmu. Cukup beberapa detik, kok!</p>
+          </div>
+          <div class="page-head__art" aria-hidden="true">
+            <svg class="deco page-head__flower"><use href="#d-flower"/></svg>
+            <svg class="deco page-head__sparkle"><use href="#d-sparkle"/></svg>
+            <svg class="deco page-head__heart"><use href="#d-heart"/></svg>
+          </div>
+        </header>
+
+        <div class="form-layout">
+          <div class="card form-card" id="addFormMount"></div>
+          <aside class="card tips-card" aria-label="Info dan tips">
+            <div class="tips-card__balance">
+              <span>Saldo saat ini</span>
+              <strong id="addBalance">Rp 0</strong>
+            </div>
+            <div class="tips-card__mascot" id="tipsMascot" aria-hidden="true"></div>
+            <h2 class="card__title">Tips mencatat</h2>
+            <ul class="tips-list">
+              <li><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg>Catat segera setelah transaksi supaya tidak lupa.</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg>Pilih kategori yang paling mendekati agar laporanmu rapi.</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg>Nominal ditulis dalam Rupiah bulat, tanpa koma atau sen.</li>
+            </ul>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ====================== RIWAYAT TRANSAKSI ====================== -->
+      <section class="page" id="page-riwayat" data-page="riwayat" aria-labelledby="historyTitle" hidden>
+        <header class="page-head">
+          <div>
+            <p class="page-head__eyebrow">My journal</p>
+            <h1 class="page-head__title" id="historyTitle">Riwayat Transaksi</h1>
+            <p class="page-head__text">Semua catatan pemasukan dan pengeluaranmu tersimpan di sini.</p>
+          </div>
+          <div class="page-head__actions">
+            <a class="btn btn--primary" href="#/tambah">
+              <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>
+              Tambah
+            </a>
+          </div>
+        </header>
+
+        <div class="card toolbar" role="search" aria-label="Cari dan saring transaksi">
+          <label class="search">
+            <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+            <span class="sr-only">Cari transaksi berdasarkan nama atau catatan</span>
+            <input type="search" id="historySearch" placeholder="Cari nama atau catatan…" autocomplete="off" maxlength="60">
+          </label>
+          <div class="segmented segmented--3" id="historyType" role="radiogroup" aria-label="Saring jenis transaksi" data-index="0">
+            <span class="segmented__thumb" aria-hidden="true"></span>
+            <label class="segmented__option"><input type="radio" name="historyType" value="all" checked><span>Semua</span></label>
+            <label class="segmented__option"><input type="radio" name="historyType" value="income"><span>Pemasukan</span></label>
+            <label class="segmented__option"><input type="radio" name="historyType" value="expense"><span>Pengeluaran</span></label>
+          </div>
+          <div class="toolbar__selects">
+            <label class="select">
+              <span class="sr-only">Saring kategori</span>
+              <select id="historyCategory"></select>
+            </label>
+            <label class="select">
+              <span class="sr-only">Saring bulan</span>
+              <select id="historyMonth"></select>
+            </label>
+            <label class="select">
+              <span class="sr-only">Urutkan transaksi</span>
+              <select id="historySort">
+                <option value="newest">Terbaru dulu</option>
+                <option value="oldest">Terlama dulu</option>
+              </select>
+            </label>
+            <button type="button" class="btn btn--ghost btn--sm" id="historyReset">
+              <svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg>
+              Reset
+            </button>
+          </div>
+        </div>
+
+        <p class="result-summary" id="historySummary" role="status"></p>
+
+        <div class="tx-table">
+          <div class="tx-table__head" aria-hidden="true">
+            <span></span><span>Transaksi</span><span>Tanggal</span><span>Kategori</span><span>Jenis</span><span class="tx-table__num">Nominal</span><span class="tx-table__num">Aksi</span>
+          </div>
+          <ul class="tx-list tx-list--full" id="historyList"></ul>
+        </div>
+        <div class="card" id="historyEmpty" hidden></div>
+      </section>
+
+      <!-- ====================== LAPORAN KEUANGAN ====================== -->
+      <section class="page" id="page-laporan" data-page="laporan" aria-labelledby="reportTitle" hidden>
+        <header class="page-head">
+          <div>
+            <p class="page-head__eyebrow">Money report</p>
+            <h1 class="page-head__title" id="reportTitle">Laporan Keuangan</h1>
+            <p class="page-head__text" id="reportPeriodLabel">Ringkasan keuanganmu.</p>
+          </div>
+          <div class="page-head__actions">
+            <button type="button" class="btn btn--primary" id="btnExportCsv">
+              <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+              Export CSV
+            </button>
+          </div>
+        </header>
+
+        <div class="segmented segmented--3 segmented--period" id="reportPeriod" role="radiogroup" aria-label="Pilih periode laporan" data-index="0">
+          <span class="segmented__thumb" aria-hidden="true"></span>
+          <label class="segmented__option"><input type="radio" name="reportPeriod" value="this-month" checked><span>Bulan ini</span></label>
+          <label class="segmented__option"><input type="radio" name="reportPeriod" value="last-month"><span>Bulan sebelumnya</span></label>
+          <label class="segmented__option"><input type="radio" name="reportPeriod" value="all"><span>Semua waktu</span></label>
+        </div>
+
+        <div class="card" id="reportEmpty" hidden></div>
+
+        <div id="reportContent">
+          <div class="stat-grid">
+            <article class="card stat-card stat-card--income">
+              <span class="stat-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-arrow-in"/></svg></span>
+              <p class="stat-card__label">Total pemasukan</p>
+              <p class="stat-card__value" id="repIncome">Rp 0</p>
+            </article>
+            <article class="card stat-card stat-card--expense">
+              <span class="stat-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-arrow-out"/></svg></span>
+              <p class="stat-card__label">Total pengeluaran</p>
+              <p class="stat-card__value" id="repExpense">Rp 0</p>
+            </article>
+            <article class="card stat-card stat-card--net">
+              <span class="stat-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-wallet"/></svg></span>
+              <p class="stat-card__label">Selisih</p>
+              <p class="stat-card__value" id="repNet">Rp 0</p>
+            </article>
+            <article class="card stat-card stat-card--count">
+              <span class="stat-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-receipt"/></svg></span>
+              <p class="stat-card__label">Jumlah transaksi</p>
+              <p class="stat-card__value" id="repCount">0</p>
+            </article>
+            <article class="card stat-card stat-card--top">
+              <span class="stat-card__icon" id="repTopIcon"><svg class="icon" aria-hidden="true"><use href="#i-cat-other"/></svg></span>
+              <p class="stat-card__label">Pengeluaran terbesar</p>
+              <p class="stat-card__value stat-card__value--text" id="repTopCategory">—</p>
+              <p class="stat-card__meta" id="repTopCategoryMeta"></p>
+            </article>
+            <article class="card stat-card stat-card--condition" id="repConditionCard" data-tone="neutral">
+              <span class="stat-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></span>
+              <p class="stat-card__label">Kondisi keuangan</p>
+              <p class="stat-card__value stat-card__value--text" id="repCondition">—</p>
+              <p class="stat-card__meta" id="repConditionText"></p>
+            </article>
+          </div>
+
+          <div class="report-grid">
+            <section class="card chart-card" aria-labelledby="repBarTitle">
+              <header class="card__head">
+                <div>
+                  <h2 class="card__title" id="repBarTitle">Income vs Expense</h2>
+                  <p class="card__subtitle" id="repBarSubtitle">Pemasukan dibanding pengeluaran</p>
+                </div>
+                <ul class="legend legend--inline" aria-hidden="true">
+                  <li><span class="legend__dot legend__dot--income"></span>Pemasukan</li>
+                  <li><span class="legend__dot legend__dot--expense"></span>Pengeluaran</li>
+                </ul>
+              </header>
+              <div class="chart" id="repBarChart"></div>
+            </section>
+
+            <section class="card chart-card" aria-labelledby="repDonutTitle">
+              <header class="card__head">
+                <div>
+                  <h2 class="card__title" id="repDonutTitle">Spending Categories</h2>
+                  <p class="card__subtitle">Persentase pengeluaran per kategori</p>
+                </div>
+              </header>
+              <div class="donut-wrap donut-wrap--report">
+                <div class="chart chart--donut" id="repDonutChart"></div>
+                <ul class="legend legend--list" id="repDonutLegend"></ul>
+              </div>
+            </section>
+
+            <section class="card chart-card report-grid__wide" aria-labelledby="repLineTitle">
+              <header class="card__head">
+                <div>
+                  <h2 class="card__title" id="repLineTitle">CashFlow Trend</h2>
+                  <p class="card__subtitle" id="repLineSubtitle">Tren pemasukan dan pengeluaran per tanggal</p>
+                </div>
+                <ul class="legend legend--inline" aria-hidden="true">
+                  <li><span class="legend__dot legend__dot--income"></span>Pemasukan</li>
+                  <li><span class="legend__dot legend__dot--expense"></span>Pengeluaran</li>
+                </ul>
+              </header>
+              <div class="chart chart--line" id="repLineChart"></div>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================== TENTANG APLIKASI ====================== -->
+      <section class="page" id="page-tentang" data-page="tentang" aria-labelledby="aboutTitle" hidden>
+        <header class="page-head">
+          <div>
+            <p class="page-head__eyebrow">About this project</p>
+            <h1 class="page-head__title" id="aboutTitle">Tentang Aplikasi</h1>
+            <p class="page-head__text">CashFlow – Aplikasi Pencatatan Arus Keuangan Pribadi.</p>
+          </div>
+        </header>
+
+        <div class="about-grid">
+          <article class="card profile-card">
+            <div class="profile-card__decor" aria-hidden="true">
+              <div class="ribbon-wave profile-card__ribbon">
+                <svg viewBox="0 0 1200 40" preserveAspectRatio="none"><path d="M0 20Q75 0 150 20T300 20T450 20T600 20T750 20T900 20T1050 20T1200 20"/></svg>
+              </div>
+              <svg class="deco profile-card__deco profile-card__deco--heart1"><use href="#d-heart"/></svg>
+              <svg class="deco profile-card__deco profile-card__deco--heart2"><use href="#d-heart"/></svg>
+              <svg class="deco profile-card__deco profile-card__deco--heart3"><use href="#d-heart"/></svg>
+              <svg class="deco profile-card__deco profile-card__deco--flower1"><use href="#d-flower"/></svg>
+              <svg class="deco profile-card__deco profile-card__deco--flower2"><use href="#d-flower"/></svg>
+              <svg class="deco profile-card__deco profile-card__deco--sparkle1"><use href="#d-sparkle"/></svg>
+              <svg class="deco profile-card__deco profile-card__deco--sparkle2"><use href="#d-sparkle"/></svg>
+              <svg class="deco profile-card__deco profile-card__deco--sparkle3"><use href="#d-sparkle"/></svg>
+              <svg class="deco profile-card__deco profile-card__deco--bow1"><use href="#d-bow"/></svg>
+              <svg class="deco profile-card__deco profile-card__deco--bow2"><use href="#d-bow"/></svg>
+            </div>
+
+            <div class="profile-card__avatar">
+              <div class="avatar" role="img" aria-label="Ilustrasi avatar perempuan, bukan foto asli">
+                <svg class="avatar__layer" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+                  <circle cx="100" cy="100" r="100" fill="url(#g-avatar-bg)"/>
+                  <path d="M38 118c0-48 26-80 62-80s62 32 62 80c0 24-5 44-12 58H50c-7-14-12-34-12-58z" fill="#7B5566"/>
+                  <path d="M46 200c3-27 24-41 54-41s51 14 54 41z" fill="#CDB4DB"/>
+                  <path d="M86 148h28v15a14 14 0 0 1-28 0z" fill="#FFD9C7"/>
+                  <path d="M78 164c6 8 14 12 22 12s16-4 22-12" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+                  <ellipse cx="100" cy="108" rx="42" ry="44" fill="#FFE6D8"/>
+                  <path d="M57 108c-4-36 15-60 43-60s47 24 43 60c-5-16-14-28-27-35-5 10-16 18-30 22 3-6 4-11 2-16-10 9-22 16-31 29z" fill="#7B5566"/>
+                  <ellipse cx="72" cy="128" rx="9" ry="5.5" fill="#FF9DBF" opacity=".6"/>
+                  <ellipse cx="128" cy="128" rx="9" ry="5.5" fill="#FF9DBF" opacity=".6"/>
+                  <path d="M92 132q8 8 16 0" fill="none" stroke="#B84468" stroke-width="3" stroke-linecap="round"/>
+                </svg>
+                <svg class="avatar__layer avatar__eye avatar__eye--l" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+                  <ellipse cx="82" cy="114" rx="6" ry="7.5" fill="#59445C"/>
+                  <circle cx="84" cy="111" r="2.2" fill="#fff"/>
+                </svg>
+                <svg class="avatar__layer avatar__eye avatar__eye--r" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+                  <ellipse cx="118" cy="114" rx="6" ry="7.5" fill="#59445C"/>
+                  <circle cx="120" cy="111" r="2.2" fill="#fff"/>
+                </svg>
+                <svg class="avatar__layer avatar__bow" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+                  <g transform="translate(140 60) rotate(20)">
+                    <path d="M0 0c-5-9-15-12-19-9-2 6-2 12 0 18 4 3 14 0 19-9z" fill="#F78FB3"/>
+                    <path d="M0 0c5-9 15-12 19-9 2 6 2 12 0 18-4 3-14 0-19-9z" fill="#F78FB3"/>
+                    <circle r="5" fill="#E0719C"/>
+                  </g>
+                </svg>
+              </div>
+            </div>
+
+            <p class="profile-card__eyebrow">Student project</p>
+            <h2 class="profile-card__name">Gisella Keysa</h2>
+            <dl class="profile-card__info">
+              <div><dt>NIM</dt><dd>263010061</dd></div>
+              <div><dt>Kelas</dt><dd>AK 26.1</dd></div>
+              <div class="profile-card__info-wide"><dt>Mata Kuliah</dt><dd>Pengantar Sistem Teknologi Informasi</dd></div>
+            </dl>
+            <p class="profile-card__tagline">Small Steps, Better Finances.</p>
+          </article>
+
+          <div class="about-stack">
+            <article class="card about-card">
+              <h2 class="card__title"><span class="title-icon"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></span>Tentang CashFlow</h2>
+              <p>CashFlow adalah aplikasi pencatatan arus keuangan pribadi berbasis web yang membantu pengguna mencatat pemasukan, pengeluaran, dan mengetahui sisa saldo secara otomatis.</p>
+            </article>
+            <article class="card about-card">
+              <h2 class="card__title"><span class="title-icon"><svg class="icon" aria-hidden="true"><use href="#i-bulb"/></svg></span>Latar Belakang</h2>
+              <p>Aplikasi ini dibuat karena banyak orang mengalami kesulitan dalam mengelola keuangan sehari-hari dan sering lupa mencatat transaksi.</p>
+            </article>
+            <article class="card about-card">
+              <h2 class="card__title"><span class="title-icon"><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg></span>Tujuan</h2>
+              <ul class="check-list">
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Mempermudah pencatatan keuangan.</li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Membantu mengetahui kondisi saldo.</li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Membantu mengontrol pengeluaran.</li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Meningkatkan kesadaran dalam mengelola keuangan pribadi.</li>
+              </ul>
+            </article>
+            <article class="card about-card">
+              <h2 class="card__title"><span class="title-icon"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg></span>Target Pengguna</h2>
+              <p>Mahasiswa, pelajar, pekerja, dan masyarakat umum yang ingin mengelola keuangan pribadi dengan sederhana.</p>
+            </article>
+          </div>
+        </div>
+
+        <article class="card about-section">
+          <h2 class="card__title"><span class="title-icon"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg></span>Teknologi</h2>
+          <ul class="tech-grid">
+            <li class="tech-badge tech-badge--html">
+              <span class="tech-badge__logo" aria-hidden="true">5</span>
+              <div><h3>HTML5</h3><p>Menyusun struktur halaman, form transaksi, dan template komponen.</p></div>
+            </li>
+            <li class="tech-badge tech-badge--css">
+              <span class="tech-badge__logo" aria-hidden="true">3</span>
+              <div><h3>CSS3</h3><p>Mengatur tampilan pastel, layout responsif dengan Grid dan Flexbox, serta animasi looping keyframes.</p></div>
+            </li>
+            <li class="tech-badge tech-badge--js">
+              <span class="tech-badge__logo" aria-hidden="true">JS</span>
+              <div><h3>JavaScript</h3><p>Vanilla JavaScript menangani validasi, perhitungan saldo, navigasi tanpa reload, dan grafik SVG.</p></div>
+            </li>
+            <li class="tech-badge tech-badge--storage">
+              <span class="tech-badge__logo" aria-hidden="true"><svg class="icon"><use href="#i-database"/></svg></span>
+              <div><h3>LocalStorage</h3><p>Menyimpan seluruh transaksi di browser dengan key <code>cashflow_transactions_v1</code>.</p></div>
+            </li>
+            <li class="tech-badge tech-badge--pages">
+              <span class="tech-badge__logo" aria-hidden="true"><svg class="icon"><use href="#i-rocket"/></svg></span>
+              <div><h3>GitHub Pages</h3><p>Menayangkan aplikasi sebagai website statis, tanpa server dan tanpa proses build.</p></div>
+            </li>
+          </ul>
+        </article>
+
+        <article class="card about-section">
+          <h2 class="card__title"><span class="title-icon"><svg class="icon" aria-hidden="true"><use href="#i-flow"/></svg></span>Diagram Alur Sistem</h2>
+          <p class="about-section__lead">Perjalanan data di CashFlow, dari yang kamu ketik sampai menjadi laporan.</p>
+          <div class="flow" aria-label="Diagram alur: Input, Process, Storage, lalu Output">
+            <div class="flow__node flow__node--input">
+              <span class="flow__icon"><svg class="icon" aria-hidden="true"><use href="#i-edit"/></svg></span>
+              <h3>INPUT</h3>
+              <p>Data pemasukan dan pengeluaran.</p>
+            </div>
+            <div class="flow__link" aria-hidden="true"><span class="flow__line"></span><span class="flow__runner"><i></i></span><span class="flow__runner flow__runner--2"><i></i></span></div>
+            <div class="flow__node flow__node--process">
+              <span class="flow__icon"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg></span>
+              <h3>PROCESS</h3>
+              <p>Validasi dan perhitungan transaksi menggunakan JavaScript.</p>
+            </div>
+            <div class="flow__link" aria-hidden="true"><span class="flow__line"></span><span class="flow__runner"><i></i></span><span class="flow__runner flow__runner--2"><i></i></span></div>
+            <div class="flow__node flow__node--storage">
+              <span class="flow__icon"><svg class="icon" aria-hidden="true"><use href="#i-database"/></svg></span>
+              <h3>STORAGE</h3>
+              <p>Penyimpanan menggunakan LocalStorage.</p>
+            </div>
+            <div class="flow__link" aria-hidden="true"><span class="flow__line"></span><span class="flow__runner"><i></i></span><span class="flow__runner flow__runner--2"><i></i></span></div>
+            <div class="flow__node flow__node--output">
+              <span class="flow__icon"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg></span>
+              <h3>OUTPUT</h3>
+              <p>Saldo, riwayat transaksi, dan laporan keuangan.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="card about-section">
+          <h2 class="card__title"><span class="title-icon"><svg class="icon" aria-hidden="true"><use href="#i-receipt"/></svg></span>Alur Kerja Sistem</h2>
+          <div class="steps-grid">
+            <section class="steps steps--income" aria-labelledby="stepsIncome">
+              <h3 id="stepsIncome">Alur pemasukan</h3>
+              <ol>
+                <li>Pengguna membuka aplikasi</li><li>Memilih pemasukan</li><li>Mengisi form</li><li>Validasi data</li>
+                <li>Simpan ke LocalStorage</li><li>Hitung ulang saldo</li><li>Tampil di dashboard dan riwayat</li>
+              </ol>
+            </section>
+            <section class="steps steps--expense" aria-labelledby="stepsExpense">
+              <h3 id="stepsExpense">Alur pengeluaran</h3>
+              <ol>
+                <li>Pengguna membuka aplikasi</li><li>Memilih pengeluaran</li><li>Mengisi form</li><li>Validasi data</li>
+                <li>Simpan ke LocalStorage</li><li>Hitung ulang saldo</li><li>Tampil di dashboard dan riwayat</li>
+              </ol>
+            </section>
+            <section class="steps steps--edit" aria-labelledby="stepsEdit">
+              <h3 id="stepsEdit">Alur edit</h3>
+              <ol>
+                <li>Pengguna memilih transaksi</li><li>Mengubah data</li><li>Validasi</li><li>Simpan perubahan</li>
+                <li>Hitung ulang saldo</li><li>Perbarui grafik dan dashboard</li>
+              </ol>
+            </section>
+            <section class="steps steps--delete" aria-labelledby="stepsDelete">
+              <h3 id="stepsDelete">Alur hapus</h3>
+              <ol>
+                <li>Pengguna memilih transaksi</li><li>Konfirmasi hapus</li><li>Hapus data dari LocalStorage</li>
+                <li>Hitung ulang saldo</li><li>Perbarui tampilan</li>
+              </ol>
+            </section>
+          </div>
+        </article>
+
+        <article class="card about-section about-section--storage">
+          <h2 class="card__title"><span class="title-icon"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg></span>Tentang Penyimpanan Data</h2>
+          <p>Seluruh transaksi hanya tersimpan di browser dan perangkat yang sedang kamu pakai. Data tidak dikirim ke server, tidak tersinkron ke perangkat lain, dan bisa hilang kalau data browser dihapus. Supaya aman, buat cadangan lewat <strong>Export Backup JSON</strong> secara berkala.</p>
+          <button type="button" class="btn btn--ghost" data-open-settings>
+            <svg class="icon" aria-hidden="true"><use href="#i-settings"/></svg>
+            Buka Pengaturan &amp; Data
+          </button>
+        </article>
+
+        <footer class="app-footer">
+          <p class="app-footer__love">Made with love by Gisella Keysa ♡</p>
+          <p>CashFlow — Pengantar Sistem Teknologi Informasi</p>
+        </footer>
+      </section>
+    </main>
+
+    <!-- Bottom navigation (mobile) -->
+    <nav class="bottom-nav" aria-label="Menu utama">
+      <a class="bottom-nav__link" href="#/dashboard" data-nav="dashboard">
+        <svg class="icon" aria-hidden="true"><use href="#i-home"/></svg>
+        <span>Dashboard</span>
+      </a>
+      <a class="bottom-nav__link" href="#/riwayat" data-nav="riwayat">
+        <svg class="icon" aria-hidden="true"><use href="#i-receipt"/></svg>
+        <span>Riwayat</span>
+      </a>
+      <a class="bottom-nav__link bottom-nav__link--add" href="#/tambah" data-nav="tambah" aria-label="Tambah Transaksi">
+        <span class="bottom-nav__fab"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span>
+        <span>Tambah</span>
+      </a>
+      <a class="bottom-nav__link" href="#/laporan" data-nav="laporan">
+        <svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg>
+        <span>Laporan</span>
+      </a>
+      <a class="bottom-nav__link" href="#/tentang" data-nav="tentang">
+        <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
+        <span>Tentang</span>
+      </a>
+    </nav>
+  </div>
+
+  <!-- Lapisan untuk toast, tooltip, modal, dan efek confetti -->
+  <div class="toast-region" id="toastRegion" role="region" aria-label="Notifikasi" aria-live="polite"></div>
+  <div class="tooltip" id="tooltip" role="tooltip" hidden></div>
+  <div id="modalRoot"></div>
+  <div class="fx-layer" id="fxLayer" aria-hidden="true"></div>
+
+  <noscript>
+    <div class="noscript">CashFlow membutuhkan JavaScript untuk mencatat dan menghitung transaksi. Aktifkan JavaScript di browser kamu, ya.</div>
+  </noscript>
+
+  <!-- ============================================================
+       TEMPLATE (digandakan oleh JavaScript)
+       ============================================================ -->
+  <template id="tpl-transaction-form">
+    <form class="tx-form" novalidate autocomplete="off">
+      <fieldset class="field">
+        <legend class="field__label">Jenis transaksi</legend>
+        <div class="segmented segmented--type" data-ref="typeGroup" data-index="0">
+          <span class="segmented__thumb" aria-hidden="true"></span>
+          <label class="segmented__option">
+            <input type="radio" name="type" value="income" checked>
+            <span><svg class="icon" aria-hidden="true"><use href="#i-arrow-in"/></svg>Pemasukan</span>
+          </label>
+          <label class="segmented__option">
+            <input type="radio" name="type" value="expense">
+            <span><svg class="icon" aria-hidden="true"><use href="#i-arrow-out"/></svg>Pengeluaran</span>
+          </label>
+        </div>
+        <p class="field__error" data-error="type" hidden></p>
+      </fieldset>
+
+      <div class="field">
+        <label class="field__label" data-for="title">Nama transaksi</label>
+        <input class="input" type="text" name="title" maxlength="60" placeholder="Contoh: Uang saku mingguan" required>
+        <p class="field__error" data-error="title" hidden></p>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label class="field__label" data-for="amount">Nominal (Rupiah)</label>
+          <div class="input-group">
+            <span class="input-group__prefix" aria-hidden="true">Rp</span>
+            <input class="input" type="text" name="amount" inputmode="numeric" placeholder="0" maxlength="19" required>
+          </div>
+          <p class="field__hint" data-ref="amountHint" hidden></p>
+          <p class="field__error" data-error="amount" hidden></p>
+        </div>
+        <div class="field">
+          <label class="field__label" data-for="date">Tanggal</label>
+          <input class="input" type="date" name="date" min="2000-01-01" max="2100-12-31" required>
+          <p class="field__hint" data-ref="dateHint"></p>
+          <p class="field__error" data-error="date" hidden></p>
+        </div>
+      </div>
+
+      <fieldset class="field">
+        <legend class="field__label">Kategori</legend>
+        <div class="category-grid" data-ref="categoryGrid"></div>
+        <p class="field__error" data-error="category" hidden></p>
+      </fieldset>
+
+      <div class="field">
+        <label class="field__label" data-for="note">Catatan tambahan <span class="field__optional">(opsional)</span></label>
+        <textarea class="input input--area" name="note" rows="3" maxlength="200" placeholder="Tulis catatan kecil di sini…"></textarea>
+        <p class="field__hint field__hint--count"><span data-ref="noteCount">0</span>/200</p>
+        <p class="field__error" data-error="note" hidden></p>
+      </div>
+
+      <div class="form-actions">
+        <button type="button" class="btn btn--ghost" data-action="cancel">Batal</button>
+        <button type="submit" class="btn btn--primary btn--pulse" data-action="submit">
+          <svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>
+          <span data-ref="submitLabel">Simpan Transaksi</span>
+        </button>
+      </div>
+    </form>
+  </template>
+
+  <template id="tpl-empty-wallet">
+    <div class="empty-wallet" aria-hidden="true">
+      <svg class="empty-wallet__layer empty-wallet__shadow" viewBox="0 0 220 180" focusable="false"><ellipse cx="110" cy="164" rx="62" ry="8" fill="#59445C"/></svg>
+      <svg class="empty-wallet__layer empty-wallet__star empty-wallet__star--1" viewBox="0 0 220 180" focusable="false"><path d="M36 40c1 4.8 3.2 7 8 8-4.8 1-7 3.2-8 8-1-4.8-3.2-7-8-8 4.8-1 7-3.2 8-8z" fill="#FFD071"/></svg>
+      <svg class="empty-wallet__layer empty-wallet__star empty-wallet__star--2" viewBox="0 0 220 180" focusable="false"><path d="M186 30c1 4.8 3.2 7 8 8-4.8 1-7 3.2-8 8-1-4.8-3.2-7-8-8 4.8-1 7-3.2 8-8z" fill="#CDB4DB"/></svg>
+      <svg class="empty-wallet__layer empty-wallet__star empty-wallet__star--3" viewBox="0 0 220 180" focusable="false"><path d="M196 104c1 4.8 3.2 7 8 8-4.8 1-7 3.2-8 8-1-4.8-3.2-7-8-8 4.8-1 7-3.2 8-8z" fill="#F78FB3"/></svg>
+      <svg class="empty-wallet__layer empty-wallet__star empty-wallet__star--4" viewBox="0 0 220 180" focusable="false"><path d="M22 112c.8 3.6 2.4 5.2 6 6-3.6.8-5.2 2.4-6 6-.8-3.6-2.4-5.2-6-6 3.6-.8 5.2-2.4 6-6z" fill="#B8E8D1"/></svg>
+      <svg class="empty-wallet__layer empty-wallet__body" viewBox="0 0 220 180" focusable="false">
+        <rect x="44" y="60" width="132" height="92" rx="24" fill="#F9A8C4"/>
+        <path d="M44 88c0-18 10-28 28-28h76c18 0 28 10 28 28v8H44z" fill="#FFC4D9"/>
+        <path d="M52 96h116" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="1 8" opacity=".9"/>
+        <rect x="138" y="100" width="46" height="30" rx="15" fill="#FFF0F5" stroke="#EE86AC" stroke-width="3"/>
+        <circle cx="154" cy="115" r="5" fill="#F78FB3"/>
+        <path d="M70 118q6 6 12 0M96 118q6 6 12 0" fill="none" stroke="#59445C" stroke-width="3" stroke-linecap="round"/>
+        <path d="M84 132q5 4 10 0" fill="none" stroke="#B84468" stroke-width="3" stroke-linecap="round"/>
+        <ellipse cx="66" cy="130" rx="7" ry="4.5" fill="#FF7FAB" opacity=".55"/>
+        <ellipse cx="112" cy="130" rx="7" ry="4.5" fill="#FF7FAB" opacity=".55"/>
+      </svg>
+    </div>
+  </template>
+
+  <template id="tpl-settings">
+    <div class="settings">
+      <section class="settings__section">
+        <h3 class="settings__title"><svg class="icon" aria-hidden="true"><use href="#i-sparkle"/></svg>Tampilan</h3>
+        <div class="switch-row switch-row--card">
+          <span class="switch-row__label" data-ref="motionLabel">
+            Animasi dekoratif
+            <small>Bunga, hati, koin, dan maskot yang terus bergerak.</small>
+          </span>
+          <button type="button" class="switch" role="switch" aria-checked="true" data-motion-toggle>
+            <span class="switch__thumb"></span>
+          </button>
+        </div>
+        <p class="settings__hint" data-ref="motionHint" hidden></p>
+      </section>
+
+      <section class="settings__section">
+        <h3 class="settings__title"><svg class="icon" aria-hidden="true"><use href="#i-wand"/></svg>Data demo</h3>
+        <p class="settings__text">Isi contoh transaksi untuk mencoba aplikasi. Data demo diberi tanda “Demo” dan tidak mengubah catatan aslimu.</p>
+        <div class="settings__actions">
+          <button type="button" class="btn btn--primary btn--sm" data-action="load-demo">
+            <svg class="icon" aria-hidden="true"><use href="#i-wand"/></svg>Coba Data Demo
+          </button>
+          <button type="button" class="btn btn--ghost btn--sm" data-action="clear-demo">
+            <svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg>Hapus Data Demo
+          </button>
+        </div>
+      </section>
+
+      <section class="settings__section">
+        <h3 class="settings__title"><svg class="icon" aria-hidden="true"><use href="#i-database"/></svg>Cadangan &amp; export</h3>
+        <p class="settings__text">Simpan cadangan ke file JSON, pulihkan dari file cadangan, atau unduh riwayat sebagai CSV untuk Excel.</p>
+        <div class="settings__actions">
+          <button type="button" class="btn btn--ghost btn--sm" data-action="export-json">
+            <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Export Backup JSON
+          </button>
+          <button type="button" class="btn btn--ghost btn--sm" data-action="import-json">
+            <svg class="icon" aria-hidden="true"><use href="#i-upload"/></svg>Import Backup JSON
+          </button>
+          <button type="button" class="btn btn--ghost btn--sm" data-action="export-csv">
+            <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Export CSV
+          </button>
+          <input type="file" accept="application/json,.json" data-ref="importFile" class="sr-only" tabindex="-1" aria-hidden="true">
+        </div>
+        <label class="settings__inline">
+          <span>Pemisah kolom CSV</span>
+          <span class="select select--sm">
+            <select data-ref="csvSeparator">
+              <option value="auto">Otomatis</option>
+              <option value=";">Titik koma ( ; )</option>
+              <option value=",">Koma ( , )</option>
+            </select>
+          </span>
+        </label>
+        <p class="settings__hint">Kalau kolom di Excel tidak terpisah, ganti pemisahnya lalu export ulang.</p>
+      </section>
+
+      <section class="settings__section settings__section--danger">
+        <h3 class="settings__title"><svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg>Hapus semua data</h3>
+        <p class="settings__text">Menghapus seluruh transaksi dari browser ini. Tindakan ini tidak bisa dibatalkan.</p>
+        <div class="settings__actions">
+          <button type="button" class="btn btn--danger btn--sm" data-action="clear-all">Hapus Semua Transaksi</button>
+        </div>
+      </section>
+
+      <section class="settings__section settings__section--info">
+        <h3 class="settings__title"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>Di mana dataku disimpan?</h3>
+        <p class="settings__text">Data hanya tersimpan di LocalStorage browser pada perangkat ini. Data tidak tersinkron ke perangkat lain dan bisa hilang jika data browser dihapus.</p>
+        <p class="settings__text" data-ref="storageStatus"></p>
+      </section>
+    </div>
+  </template>
+
+  <script src="js/logic.js" defer></script>
+  <script src="js/storage.js" defer></script>
+  <script src="js/charts.js" defer></script>
+  <script src="js/animations.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>

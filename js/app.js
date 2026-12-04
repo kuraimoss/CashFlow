@@ -794,6 +794,8 @@
     const today = new Date();
 
     $('todayDate').textContent = formatDate(today, 'long');
+    // Sapaan dibuat netral karena aplikasi ini bisa dibuka siapa saja.
+    $('greetingText').textContent = 'Halo, ' + Logic.getGreeting(today) + '!';
 
     // Kartu ringkasan dengan angka yang menghitung naik/turun.
     Anim.animateNumber($('sumBalance'), summary.balance, formatCurrency);

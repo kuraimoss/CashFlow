@@ -1169,6 +1169,19 @@ input[type="date"].input { font-family: var(--font-body); }
 .avatar { position: relative; width: 100%; height: 100%; border-radius: 50%; background: var(--white); overflow: hidden; }
 .profile-card__eyebrow { position: relative; margin-top: 10px; font-family: var(--font-deco); font-size: 1.05rem; color: var(--expense); }
 .profile-card__name { position: relative; font-family: var(--font-heading); font-size: 1.7rem; font-weight: 700; color: var(--text-strong); line-height: 1.25; }
+.profile-card__role {
+  position: relative;
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 14px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, .86);
+  border: 1px solid var(--glass-border);
+  font-size: .84rem;
+  font-weight: 700;
+  color: var(--text);
+  box-shadow: 0 3px 10px rgba(183, 110, 150, .1);
+}
+.profile-card__role .icon { width: 16px; height: 16px; color: var(--expense); fill: var(--pink-soft); }
 .profile-card__info {
   position: relative;
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));

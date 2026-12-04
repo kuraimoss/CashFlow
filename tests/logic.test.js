@@ -69,6 +69,20 @@ test('formatDate memakai bahasa Indonesia', () => {
   assert.equal(Logic.formatMonth('2026-11'), 'November 2026');
 });
 
+test('getGreeting memberi sapaan netral sesuai jam', () => {
+  const at = (hour) => Logic.getGreeting(new Date(2026, 11, 4, hour, 30));
+  assert.equal(at(4), 'selamat pagi');
+  assert.equal(at(10), 'selamat pagi');
+  assert.equal(at(11), 'selamat siang');
+  assert.equal(at(14), 'selamat siang');
+  assert.equal(at(15), 'selamat sore');
+  assert.equal(at(17), 'selamat sore');
+  assert.equal(at(18), 'selamat malam');
+  assert.equal(at(23), 'selamat malam');
+  assert.equal(at(0), 'selamat malam');
+  assert.equal(at(3), 'selamat malam');
+});
+
 test('validateTransaction menerima data yang benar dan merapikannya', () => {
   const result = Logic.validateTransaction({ type: 'expense', title: '  Makan   siang ', amount: 25000, category: 'makanan', date: '2026-12-04', note: ' enak ' });
   assert.equal(result.valid, true);

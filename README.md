@@ -56,6 +56,7 @@ Semua screenshot diambil dari aplikasi yang berjalan, memakai data demo bawaan.
 - Nominal otomatis berformat Rupiah, tanggal otomatis berbahasa Indonesia.
 
 **Dashboard**
+- Sapaan netral yang mengikuti jam (pagi, siang, sore, malam) dan tanggal hari ini dalam bahasa Indonesia.
 - Total saldo, total pemasukan, dan total pengeluaran dengan animasi angka (count-up).
 - Grafik pemasukan dibanding pengeluaran 6 bulan terakhir, grafik pengeluaran per kategori, dan ringkasan bulan berjalan.
 - Lima transaksi terbaru dan kartu motivasi yang kalimatnya berganti otomatis.
@@ -244,7 +245,9 @@ Aplikasi juga diuji di browser Chrome dengan skenario berikut dan hasilnya sesua
 - Font Poppins, Quicksand, dan Pacifico dimuat dari Google Fonts. Tanpa internet, aplikasi tetap berjalan dengan font bawaan perangkat.
 - Pemisah kolom CSV ditebak dari bahasa browser. Kalau kolom di Excel tidak terpisah, ganti pemisahnya di **Pengaturan & Data** lalu export ulang.
 
-## Identitas
+## Identitas pembuat
+
+Aplikasi ini bisa dibuka dan dipakai siapa saja, jadi sapaan di dashboard dibuat netral ("Halo, selamat pagi!", mengikuti jam). Identitas di bawah ini adalah identitas pembuat aplikasi, yang juga tampil di halaman Tentang Aplikasi.
 
 | | |
 | --- | --- |

@@ -127,6 +127,18 @@ const CashFlowLogic = (function () {
 
   function monthKeyOf(date) { return date.getFullYear() + '-' + pad2(date.getMonth() + 1); }
 
+  /**
+   * Sapaan netral mengikuti jam, untuk siapa pun yang membuka aplikasi:
+   * pagi (04.00-10.59), siang (11.00-14.59), sore (15.00-17.59), malam (18.00-03.59).
+   */
+  function getGreeting(date) {
+    const hour = (date || new Date()).getHours();
+    if (hour >= 4 && hour < 11) return 'selamat pagi';
+    if (hour >= 11 && hour < 15) return 'selamat siang';
+    if (hour >= 15 && hour < 18) return 'selamat sore';
+    return 'selamat malam';
+  }
+
   /* ------------------------------------------------------------------------
      Validasi
      ------------------------------------------------------------------------ */
@@ -603,6 +615,7 @@ const CashFlowLogic = (function () {
     formatCompact: formatCompact,
     formatDate: formatDate,
     formatMonth: formatMonth,
+    getGreeting: getGreeting,
     toISODate: toISODate,
     todayISO: todayISO,
     parseISODate: parseISODate,

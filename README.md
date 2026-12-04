@@ -57,6 +57,7 @@ Semua screenshot diambil dari aplikasi yang berjalan, memakai data demo bawaan.
 
 **Dashboard**
 - Sapaan netral yang mengikuti jam (pagi, siang, sore, malam) dan tanggal hari ini dalam bahasa Indonesia.
+- Nama panggilan: tiap pengunjung bisa mengisi namanya sendiri, lalu dashboard menyapa "Halo, (nama)!".
 - Total saldo, total pemasukan, dan total pengeluaran dengan animasi angka (count-up).
 - Grafik pemasukan dibanding pengeluaran 6 bulan terakhir, grafik pengeluaran per kategori, dan ringkasan bulan berjalan.
 - Lima transaksi terbaru dan kartu motivasi yang kalimatnya berganti otomatis.
@@ -152,10 +153,11 @@ Tidak perlu `npm install`, `npm run dev`, atau proses build apa pun.
 5. Buka **Riwayat Transaksi** untuk mencari, menyaring, mengedit, atau menghapus transaksi.
 6. Buka **Laporan Keuangan** untuk melihat ringkasan per periode dan mengunduh CSV.
 7. Buka **Pengaturan & Data** untuk mencoba data demo, membuat backup JSON, atau mematikan animasi.
+8. Tekan **Atur nama panggilan** di dashboard kalau ingin disapa dengan namamu sendiri.
 
 ## Penjelasan LocalStorage
 
-Semua transaksi disimpan di LocalStorage browser dengan key `cashflow_transactions_v1`. Pengaturan tampilan disimpan di `cashflow_settings_v1`.
+Semua transaksi disimpan di LocalStorage browser dengan key `cashflow_transactions_v1`. Pengaturan (animasi, pemisah CSV, dan nama panggilan) disimpan di `cashflow_settings_v1`.
 
 Contoh satu transaksi:
 
@@ -247,7 +249,7 @@ Aplikasi juga diuji di browser Chrome dengan skenario berikut dan hasilnya sesua
 
 ## Identitas pembuat
 
-Aplikasi ini bisa dibuka dan dipakai siapa saja, jadi sapaan di dashboard dibuat netral ("Halo, selamat pagi!", mengikuti jam). Identitas di bawah ini adalah identitas pembuat aplikasi, yang juga tampil di halaman Tentang Aplikasi.
+Aplikasi ini bisa dibuka dan dipakai siapa saja, jadi sapaan di dashboard dibuat netral ("Halo, selamat pagi!", mengikuti jam), dan setiap pengunjung bisa mengisi nama panggilannya sendiri. Identitas di bawah ini adalah identitas pembuat aplikasi, yang juga tampil di halaman Tentang Aplikasi.
 
 | | |
 | --- | --- |

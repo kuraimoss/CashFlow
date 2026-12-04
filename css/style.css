@@ -896,6 +896,28 @@ input[type="date"].input { font-family: var(--font-body); }
   color: var(--text-strong);
 }
 .hero__heart { display: inline-block; color: var(--pink); }
+.hero__title { overflow-wrap: anywhere; }
+
+/* Tombol teks kecil (mis. "Atur nama panggilan") */
+.link-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 40px;
+  margin-block: -8px;
+  padding: 0 4px;
+  border-radius: 12px;
+  font-size: .88rem;
+  font-weight: 700;
+  color: var(--expense);
+  text-decoration: underline;
+  text-decoration-color: rgba(184, 68, 104, .35);
+  text-underline-offset: 4px;
+  -webkit-tap-highlight-color: transparent;
+  transition: color .25s, text-decoration-color .25s, transform .3s var(--ease-bounce);
+}
+.link-btn .icon { width: 16px; height: 16px; transition: transform .35s var(--ease-bounce); }
+.link-btn:hover { color: var(--text-strong); text-decoration-color: currentColor; }
+.link-btn:hover .icon { transform: rotate(-12deg) scale(1.15); }
+.link-btn:active { transform: scale(.97); }
 .hero__subtitle { max-width: 34ch; font-size: 1.06rem; font-weight: 600; color: var(--text); }
 .hero__tagline { font-family: var(--font-deco); font-size: 1.2rem; color: var(--expense); }
 .hero__art { position: relative; height: 230px; min-width: 0; }
@@ -1445,6 +1467,16 @@ input[type="date"].input { font-family: var(--font-body); }
 .settings__text { font-size: .92rem; font-weight: 500; }
 .settings__hint { font-size: .84rem; font-weight: 600; color: var(--text-soft); }
 .settings__actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.settings__row {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  background: var(--pink-baby);
+}
+.settings__row-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; font-size: .96rem; font-weight: 600; }
+.settings__row-text small { font-size: .82rem; font-weight: 500; color: var(--text-soft); overflow-wrap: anywhere; }
+.settings__row .btn { flex: none; }
+.nickname-form { display: flex; flex-direction: column; gap: 10px; }
 .settings__inline { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: .9rem; font-weight: 600; }
 
 .fx-layer { position: fixed; inset: 0; z-index: 80; pointer-events: none; overflow: hidden; }

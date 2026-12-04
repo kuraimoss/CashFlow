@@ -52,7 +52,7 @@
   const state = {
     transactions: [],
     page: null,
-    settings: { motion: 'auto', csvSeparator: 'auto' },
+    settings: { motion: 'auto', csvSeparator: 'auto', nickname: '' },
     history: { search: '', type: 'all', category: 'all', month: 'all', sort: 'newest' },
     reportPeriod: 'this-month',
     flashId: null,     // id transaksi yang baru disimpan (diberi kilau sesaat)
@@ -786,6 +786,60 @@
   }
 
   /* ------------------------------------------------------------------------
+     Sapaan dan nama panggilan
+     Aplikasi ini bisa dibuka siapa saja, jadi sapaan bawaannya netral
+     (mengikuti jam). Pengunjung boleh mengisi nama panggilannya sendiri;
+     nama itu hanya tersimpan di browser miliknya.
+     ------------------------------------------------------------------------ */
+  function renderGreeting() {
+    const nickname = state.settings.nickname;
+    $('greetingText').textContent = nickname
+      ? 'Halo, ' + nickname + '!'
+      : 'Halo, ' + Logic.getGreeting(new Date()) + '!';
+    $('nicknameButtonText').textContent = nickname ? 'Ubah nama panggilan' : 'Atur nama panggilan';
+  }
+
+  function saveNickname(rawValue) {
+    const nickname = Logic.cleanNickname(rawValue);
+    const changed = nickname !== state.settings.nickname;
+    state.settings.nickname = nickname;
+    const stored = Store.saveSettings(state.settings);
+    closeModal();
+    renderGreeting();
+    if (!changed) return;
+    if (nickname) showToast('Hai, ' + nickname + '! Nama panggilanmu tersimpan ♡');
+    else showToast('Nama panggilan dihapus. Sapaan kembali seperti biasa.', 'info');
+    if (!stored) showToast('LocalStorage tidak tersedia, jadi nama panggilan hanya berlaku sampai halaman ditutup.', 'warn', 5200);
+  }
+
+  function openNicknameModal() {
+    const input = el('input', {
+      'class': 'input', type: 'text', id: 'nicknameInput',
+      maxlength: String(Logic.LIMITS.nicknameMax),
+      placeholder: 'Contoh: Kei', autocomplete: 'off',
+      'aria-describedby': 'nicknameHint'
+    });
+    input.value = state.settings.nickname || '';
+    const form = el('form', { 'class': 'nickname-form', novalidate: true }, [
+      el('label', { 'class': 'field__label', 'for': 'nicknameInput', text: 'Nama panggilan' }),
+      input,
+      el('p', {
+        'class': 'field__hint', id: 'nicknameHint',
+        text: 'Maksimal ' + Logic.LIMITS.nicknameMax + ' karakter. Kosongkan untuk kembali ke sapaan biasa. Nama hanya tersimpan di browser ini.'
+      }),
+      el('div', { 'class': 'form-actions' }, [
+        el('button', { type: 'button', 'class': 'btn btn--ghost', text: 'Batal', onclick: function () { closeModal(); } }),
+        el('button', { type: 'submit', 'class': 'btn btn--primary' }, [icon('i-check'), 'Simpan'])
+      ])
+    ]);
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      saveNickname(input.value);
+    });
+    openModal({ title: 'Mau disapa siapa?', body: form, focusFirstField: true });
+  }
+
+  /* ------------------------------------------------------------------------
      Render: Dashboard
      ------------------------------------------------------------------------ */
   function renderDashboard() {
@@ -794,8 +848,7 @@
     const today = new Date();
 
     $('todayDate').textContent = formatDate(today, 'long');
-    // Sapaan dibuat netral karena aplikasi ini bisa dibuka siapa saja.
-    $('greetingText').textContent = 'Halo, ' + Logic.getGreeting(today) + '!';
+    renderGreeting();
 
     // Kartu ringkasan dengan angka yang menghitung naik/turun.
     Anim.animateNumber($('sumBalance'), summary.balance, formatCurrency);
@@ -1364,6 +1417,10 @@
       ? 'Saat ini ada ' + state.transactions.length + ' transaksi tersimpan di perangkat ini.'
       : 'LocalStorage tidak tersedia, jadi catatan hanya bertahan sampai halaman ditutup.';
 
+    panel.querySelector('[data-ref="nicknameValue"]').textContent = state.settings.nickname
+      ? 'Kamu disapa sebagai “' + state.settings.nickname + '”.'
+      : 'Belum diatur. Sapaan mengikuti jam.';
+
     separatorSelect.value = state.settings.csvSeparator;
     separatorSelect.addEventListener('change', function () {
       state.settings.csvSeparator = separatorSelect.value;
@@ -1460,6 +1517,10 @@
       }
       if (event.target.closest('[data-open-settings]')) {
         openSettings();
+        return;
+      }
+      if (event.target.closest('[data-open-nickname]')) {
+        openNicknameModal();
         return;
       }
       // Tombol "Hapus Data Demo" pada banner dashboard.

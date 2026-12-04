@@ -433,6 +433,10 @@
               <span id="todayDate">Hari ini</span>
             </span>
             <h1 class="hero__title" id="dashTitle"><span id="greetingText">Halo, selamat datang!</span>&nbsp;<span class="hero__heart" aria-hidden="true">♡</span></h1>
+            <button type="button" class="link-btn" data-open-nickname>
+              <svg class="icon" aria-hidden="true"><use href="#i-edit"/></svg>
+              <span id="nicknameButtonText">Atur nama panggilan</span>
+            </button>
             <p class="hero__subtitle">Yuk, kelola keuanganmu dengan cara yang lebih menyenangkan!</p>
             <p class="hero__tagline">Small Steps, Better Finances.</p>
           </div>
@@ -1136,6 +1140,15 @@
           </button>
         </div>
         <p class="settings__hint" data-ref="motionHint" hidden></p>
+        <div class="settings__row">
+          <span class="settings__row-text">
+            Nama panggilan
+            <small data-ref="nicknameValue">Belum diatur.</small>
+          </span>
+          <button type="button" class="btn btn--ghost btn--sm" data-open-nickname>
+            <svg class="icon" aria-hidden="true"><use href="#i-edit"/></svg>Atur
+          </button>
+        </div>
       </section>
 
       <section class="settings__section">

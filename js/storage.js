@@ -26,7 +26,7 @@ const CashFlowStorage = (function (Logic) {
   const BACKUP_FORMAT = 'cashflow-backup';
   const BACKUP_VERSION = 1;
   const MAX_IMPORT_ITEMS = 5000;
-  const DEFAULT_SETTINGS = { motion: 'auto', csvSeparator: 'auto' };
+  const DEFAULT_SETTINGS = { motion: 'auto', csvSeparator: 'auto', nickname: '' };
 
   // Salinan transaksi di memori. Kalau LocalStorage tidak bisa dipakai
   // (mode privat, diblokir, dsb.) aplikasi tetap jalan memakai salinan ini.
@@ -294,6 +294,7 @@ const CashFlowStorage = (function (Logic) {
       if (saved && typeof saved === 'object') {
         if (['auto', 'on', 'off'].indexOf(saved.motion) !== -1) settings.motion = saved.motion;
         if (['auto', ';', ','].indexOf(saved.csvSeparator) !== -1) settings.csvSeparator = saved.csvSeparator;
+        if (typeof saved.nickname === 'string') settings.nickname = Logic.cleanNickname(saved.nickname);
       }
     } catch (error) {
       /* pengaturan rusak: pakai bawaan */
@@ -306,7 +307,8 @@ const CashFlowStorage = (function (Logic) {
     try {
       window.localStorage.setItem(SETTINGS_KEY, JSON.stringify({
         motion: settings.motion,
-        csvSeparator: settings.csvSeparator
+        csvSeparator: settings.csvSeparator,
+        nickname: Logic.cleanNickname(settings.nickname)
       }));
       return true;
     } catch (error) {

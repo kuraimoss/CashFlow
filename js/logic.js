@@ -11,7 +11,7 @@ const CashFlowLogic = (function () {
   /* ------------------------------------------------------------------------
      Data tetap
      ------------------------------------------------------------------------ */
-  const LIMITS = { titleMax: 60, noteMax: 200, amountMax: 999999999999 };
+  const LIMITS = { titleMax: 60, noteMax: 200, amountMax: 999999999999, nicknameMax: 20 };
 
   // soft = warna latar icon, ink = warna icon/teks, chart = warna di grafik
   const CATEGORIES = {
@@ -150,6 +150,15 @@ const CashFlowLogic = (function () {
       ? text.replace(/\r\n?/g, '\n').replace(/[\u0000-\u0009\u000B-\u001F\u007F]/g, ' ')
       : text.replace(/[\u0000-\u001F\u007F]/g, ' ').replace(/\s+/g, ' ');
     return text.trim();
+  }
+
+  /**
+   * Merapikan nama panggilan pengunjung (dipakai untuk sapaan di dashboard).
+   * Spasi berlebih dan karakter kontrol dibuang, panjang dibatasi 20 karakter.
+   * Mengembalikan teks kosong kalau tidak diisi.
+   */
+  function cleanNickname(value) {
+    return Array.from(cleanText(value, false)).slice(0, LIMITS.nicknameMax).join('').trim();
   }
 
   /**
@@ -621,6 +630,7 @@ const CashFlowLogic = (function () {
     parseISODate: parseISODate,
     isValidDate: isValidDate,
     parseAmountInput: parseAmountInput,
+    cleanNickname: cleanNickname,
     validateTransaction: validateTransaction,
     sanitizeTransaction: sanitizeTransaction,
     calculateSummary: calculateSummary,

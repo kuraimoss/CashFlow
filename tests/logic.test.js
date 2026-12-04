@@ -83,6 +83,18 @@ test('getGreeting memberi sapaan netral sesuai jam', () => {
   assert.equal(at(3), 'selamat malam');
 });
 
+test('cleanNickname merapikan nama panggilan dan membatasi panjangnya', () => {
+  assert.equal(Logic.cleanNickname('  Kei  '), 'Kei');
+  assert.equal(Logic.cleanNickname('Kei   Sa'), 'Kei Sa');
+  assert.equal(Logic.cleanNickname(''), '');
+  assert.equal(Logic.cleanNickname(null), '');
+  assert.equal(Logic.cleanNickname('   '), '');
+  assert.equal(Logic.cleanNickname('a'.repeat(50)).length, 20);
+  assert.equal(Logic.cleanNickname('Kei\u0000\u0007!'), 'Kei !');
+  assert.equal(Logic.cleanNickname('<b>Kei</b>'), '<b>Kei</b>'); // disimpan apa adanya, ditampilkan aman lewat textContent
+  assert.equal(Array.from(Logic.cleanNickname('💗'.repeat(30))).length, 20); // emoji tidak terpotong di tengah
+});
+
 test('validateTransaction menerima data yang benar dan merapikannya', () => {
   const result = Logic.validateTransaction({ type: 'expense', title: '  Makan   siang ', amount: 25000, category: 'makanan', date: '2026-12-04', note: ' enak ' });
   assert.equal(result.valid, true);
